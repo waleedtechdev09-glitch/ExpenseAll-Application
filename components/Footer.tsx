@@ -3,7 +3,7 @@ import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
 import Link from "next/link";
 const Footer = () => {
   const links = [
-    { name: "Features", href: "/#features" },
+    { name: "Features", href: "/features" },
     { name: "Pricing", href: "/#pricing" },
     { name: "Reviews", href: "/#reviews" },
     { name: "Contact", href: "/contact-us" },

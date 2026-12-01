@@ -17,3 +17,31 @@ body {
   color: var(--foreground);
   font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
 }
+
+/* Features page scroll reveals (see components/features/RevealOnScroll.tsx) */
+[data-reveal="right"] {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+[data-reveal="right"].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="graph"] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.8s ease-in-out;
+}
+[data-reveal="graph"].is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

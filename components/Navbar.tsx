@@ -5,6 +5,7 @@ import Image from "next/image";
 import { NavItem, NAV_ITEMS, BRAND_INFO } from "../config/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 interface NavbarProps {
   brandName?: string;
@@ -26,23 +27,23 @@ const Navbar: React.FC<NavbarProps> = ({
   const navRef = useRef<HTMLElement>(null);
   const clickingRef = useRef(false);
   const scrollStopTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     let ticking = false;
 
     const updateActiveTab = () => {
+      // Dedicated pages highlight their own tab; the scroll-spy is home-only.
+      if (pathname === "/features") {
+        setActiveTab("/features");
+        return;
+      }
+
       const viewportCenter = window.scrollY + window.innerHeight / 2;
       let current = "";
 
       const sectionToTab: Record<string, string> = {
-        features: "#features",
-        "ai-features": "#features",
-        rating: "#features",
-        "daily-income": "#features",
-        "expense-in-action": "#features",
-        "budget-planning": "#features",
-        "offline-expenses": "#features",
-        "expense-reports": "#features",
         reviews: "#reviews",
         pricing: "#pricing",
         faqs: "#faqs",
@@ -90,7 +91,7 @@ const Navbar: React.FC<NavbarProps> = ({
       window.removeEventListener("scroll", onScroll);
       if (scrollStopTimerRef.current) clearTimeout(scrollStopTimerRef.current);
     };
-  }, [navItems]);
+  }, [navItems, pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -111,6 +112,15 @@ const Navbar: React.FC<NavbarProps> = ({
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const href = e.currentTarget.getAttribute("href");
+
+    // Real pages (e.g. /features) navigate through the router, not a scroll.
+    if (href && href.startsWith("/")) {
+      setMobileMenuOpen(false);
+      setActiveTab(href);
+      router.push(href);
+      return;
+    }
+
     if (href) {
       setActiveTab(href);
       clickingRef.current = true;
