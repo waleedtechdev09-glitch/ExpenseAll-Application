@@ -2,16 +2,16 @@
 
 import React, { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { FEATURE_FAQS } from "@/config/features";
+import { FEATURE_FAQS, FeatureFAQItem } from "@/config/features";
 
-const FeatureFAQ = () => {
+const FeatureFAQ = ({ items = FEATURE_FAQS }: { items?: FeatureFAQItem[] }) => {
   const [active, setActive] = useState<number>(0);
 
   return (
     <div className="w-full max-w-4xl mx-auto">
-      {FEATURE_FAQS.map((item, index) => {
+      {items.map((item, index) => {
         const open = active === index;
-        const isLast = index === FEATURE_FAQS.length - 1;
+        const isLast = index === items.length - 1;
 
         return (
           <div key={item.question} className={isLast ? "" : "border-b border-white/10"}>

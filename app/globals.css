@@ -29,6 +29,30 @@ body {
   transform: none;
 }
 
+/* Looping float for the Today's Expenses card (solutions page) */
+@keyframes today-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.today-float {
+  animation: today-float 4s ease-in-out infinite;
+}
+
+[data-reveal="zoom"] {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+[data-reveal="zoom"].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 [data-reveal="graph"] {
   clip-path: inset(0 100% 0 0);
   transition: clip-path 1.8s ease-in-out;
@@ -38,6 +62,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .today-float {
+    animation: none !important;
+  }
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;

@@ -448,7 +448,7 @@ const HowItWorksSection = () => (
             alt="ExpenseAll monthly budget graph"
             fill
             priority
-            className="object-contain"
+            className="object-contain today-float"
             sizes="(max-width: 1024px) 90vw, 448px"
           />
         </div>
