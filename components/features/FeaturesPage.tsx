@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { HERO_DATA } from "@/config/hero";
 import {
   DAILY_OPTIONS,
@@ -89,20 +92,28 @@ const FeaturesHero = () => (
       </div>
 
       {/* Same mockup as the home hero */}
-      <div data-reveal="right" className="relative w-full h-[380px] sm:h-[460px] md:h-[420px] lg:h-[500px] xl:h-[600px] z-10 md:col-span-1 lg:col-span-5 xl:col-span-6 transition-transform duration-500 hover:scale-[1.02]">
+      <motion.div
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="relative w-full h-[380px] sm:h-[460px] md:h-[420px] lg:h-[500px] xl:h-[600px] z-10 md:col-span-1 lg:col-span-5 xl:col-span-6 transition-transform duration-500 hover:scale-[1.02]"
+      >
         <div
           className="absolute w-[260px] h-[260px] md:w-[320px] md:h-[320px] lg:w-[460px] lg:h-[460px] rounded-full blur-[110px] opacity-30 pointer-events-none top-10 right-0"
           style={{ background: "linear-gradient(135deg, #4FD1FF 0%, #6C63FE 100%)" }}
         />
-        <Image
-          src={HERO_DATA.heroImage}
-          alt="ExpenseAll app screens"
-          fill
-          priority
-          className="object-contain object-center lg:object-right-top"
-          sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 600px"
-        />
-      </div>
+        <div className="today-float absolute inset-0">
+          <Image
+            src={HERO_DATA.heroImage}
+            alt="ExpenseAll app screens"
+            fill
+            priority
+            className="object-contain object-center lg:object-right-top"
+            sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 600px"
+          />
+        </div>
+      </motion.div>
     </div>
   </section>
 );

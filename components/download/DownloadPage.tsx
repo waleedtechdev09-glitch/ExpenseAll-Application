@@ -209,21 +209,29 @@ const DownloadHero = () => (
         </div>
       </div>
 
-      <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[500px] xl:h-[600px] lg:col-span-5 xl:col-span-6">
+      <motion.div
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="relative w-full h-[380px] sm:h-[460px] lg:h-[500px] xl:h-[600px] lg:col-span-5 xl:col-span-6"
+      >
         <div
           className="absolute w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] lg:w-[420px] lg:h-[420px] rounded-full blur-[110px] opacity-30 pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{
             background: "linear-gradient(135deg, #4FD1FF 0%, #6C63FE 100%)",
           }}
         />
-        <Image
-          src="/assets/solution-mockup.svg"
-          alt="ExpenseAll app screens"
-          fill
-          className="object-contain relative z-10"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-        />
-      </div>
+        <div className="today-float absolute inset-0 z-10">
+          <Image
+            src="/assets/solution-mockup.svg"
+            alt="ExpenseAll app screens"
+            fill
+            className="object-contain"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        </div>
+      </motion.div>
     </div>
   </section>
 );

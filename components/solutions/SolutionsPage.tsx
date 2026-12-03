@@ -135,14 +135,16 @@ const SolutionsHero = () => (
             background: "linear-gradient(135deg, #4FD1FF 0%, #6C63FE 100%)",
           }}
         />
-        <Image
-          src="/assets/solution-mockup.svg"
-          alt="ExpenseAll app screens"
-          fill
-          priority
-          className="object-contain object-center lg:object-right-top"
-          sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 600px"
-        />
+        <div className="today-float absolute inset-0">
+          <Image
+            src="/assets/solution-mockup.svg"
+            alt="ExpenseAll app screens"
+            fill
+            priority
+            className="object-contain object-center lg:object-right-top"
+            sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 600px"
+          />
+        </div>
       </motion.div>
     </div>
   </section>

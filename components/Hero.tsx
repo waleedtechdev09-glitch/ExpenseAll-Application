@@ -173,14 +173,16 @@ const Hero: React.FC<HeroProps> = ({ data = HERO_DATA }) => {
 
           {/* Image */}
           <div className="relative w-full h-[420px] lg:h-[500px] xl:h-[600px] z-10 transition-transform duration-500 hover:scale-[1.02]">
-            <Image
-              src={data.heroImage}
-              alt="Expense Tracker Mobile Experience"
-              fill
-              priority
-              className="object-contain md:object-right lg:object-right-top"
-              sizes="(max-width:768px) 50vw, (max-width:1024px) 45vw, 700px"
-            />
+            <div className="today-float absolute inset-0">
+              <Image
+                src={data.heroImage}
+                alt="Expense Tracker Mobile Experience"
+                fill
+                priority
+                className="object-contain md:object-right lg:object-right-top"
+                sizes="(max-width:768px) 50vw, (max-width:1024px) 45vw, 700px"
+              />
+            </div>
           </div>
         </motion.div>
       </div>

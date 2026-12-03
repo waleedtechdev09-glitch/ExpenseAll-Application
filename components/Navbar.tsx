@@ -38,7 +38,8 @@ const Navbar: React.FC<NavbarProps> = ({
       if (
         pathname === "/features" ||
         pathname === "/solutions" ||
-        pathname === "/download"
+        pathname === "/download" ||
+        pathname === "/blog"
       ) {
         setActiveTab(pathname);
         return;

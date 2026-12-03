@@ -21,5 +21,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Pricing", href: "#pricing" },
   { label: "Reviews", href: "#reviews" },
   { label: "FAQs", href: "#faqs" },
+  { label: "Blog", href: "/blog" },
   { label: "Download", href: "/download" },
 ];
