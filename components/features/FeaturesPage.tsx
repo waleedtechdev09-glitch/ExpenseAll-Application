@@ -175,18 +175,23 @@ const FeatureGridSection = () => {
           subtitle="ExpenseAll offers personal expense-tracking features for recording purchases, organizing transactions, and understanding your spending."
         />
 
-        {/* Top row: first card is the wide highlight (2fr : 1fr : 1fr) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-3 sm:gap-4 mb-3 sm:mb-4">
+        {/* Desktop: rows are flex; first card is the wide highlight and any hovered card grows to the same width (see .feature-cell in globals.css) */}
+        <div className="feature-row grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
           {topRow.map((item, i) => (
-            <div key={item.title} className={`flex ${i === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+            <div
+              key={item.title}
+              className={`feature-cell flex ${i === 0 ? "feature-cell--wide md:col-span-2 lg:col-span-1" : ""}`}
+            >
               <FeatureCard item={item} highlighted={i === 0} />
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="feature-row grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           {bottomRow.map((item) => (
-            <FeatureCard key={item.title} item={item} />
+            <div key={item.title} className="feature-cell flex">
+              <FeatureCard item={item} />
+            </div>
           ))}
         </div>
       </div>
