@@ -35,7 +35,11 @@ const Navbar: React.FC<NavbarProps> = ({
 
     const updateActiveTab = () => {
       // Dedicated pages highlight their own tab; the scroll-spy is home-only.
-      if (pathname === "/features" || pathname === "/solutions") {
+      if (
+        pathname === "/features" ||
+        pathname === "/solutions" ||
+        pathname === "/download"
+      ) {
         setActiveTab(pathname);
         return;
       }
