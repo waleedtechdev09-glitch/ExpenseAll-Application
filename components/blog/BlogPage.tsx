@@ -63,9 +63,9 @@ const GUIDES = [
     background: "linear-gradient(135deg,#4B3FA0 0%,#1B1F5E 100%)",
   },
   {
-    title: "How to Create a Monthly Budget",
+    title: "How to Save Money Every Month",
     description:
-      "Understand your income, plan your expenses and set a budget that fits your monthly needs.",
+      "Find simple ways to control unnecessary spending and build better saving habits.",
     image: "/assets/monthly-budget-2.svg",
     background: "linear-gradient(135deg,#1C6FA0 0%,#0B2A5C 100%)",
   },

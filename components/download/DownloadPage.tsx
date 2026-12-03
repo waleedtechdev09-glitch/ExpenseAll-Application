@@ -119,37 +119,37 @@ export const DOWNLOAD_FAQS: FeatureFAQItem[] = [
   {
     question: "Is ExpenseAll free to download?",
     answer:
-      "You can download ExpenseAll from Google Play for Android or the App Store for iPhone using the buttons on this page.",
+      "ExpenseAll is available to download through Google Play and the Apple App Store. Some features or services may include in-app purchases. Check the relevant store listing for current details.",
   },
   {
     question: "Is ExpenseAll available for Android and iPhone?",
     answer:
-      "Yes. ExpenseAll is available for Android on Google Play and for iPhone on the App Store.",
+      "Yes. You can download ExpenseAll on supported Android devices through Google Play and on iPhone through the Apple App Store.",
   },
   {
     question: "How do I install ExpenseAll?",
     answer:
-      "Choose your device, open the Google Play or App Store button on this page, tap Install or Get, then open the app and follow the setup instructions.",
+      "Open the official Google Play or Apple App Store listing, select Install or Get and follow the instructions on your device.",
   },
   {
     question: "Can I track expenses without an internet connection?",
     answer:
-      "Yes. Regular expense tracking supports offline use. AI receipt scanning, voice processing and cloud synchronization require an internet connection.",
+      "Yes. ExpenseAll supports offline expense management. Your data can synchronize when an internet connection becomes available.",
   },
   {
     question: "Can I scan receipts using ExpenseAll?",
     answer:
-      "Yes. Take a photo of the receipt and review the details identified by AI. Confirm the information before saving the expense.",
+      "Yes. Take a photo of your receipt and ExpenseAll can extract available details such as the merchant, amount, date and category. Review the information before saving it.",
   },
   {
     question: "Can I record expenses using my voice?",
     answer:
-      "Yes. Describe a purchase and ExpenseAll prepares an entry for review. Voice recognition requires an internet connection.",
+      "Yes. You can speak your expense details, review the recorded information and save the transaction.",
   },
   {
     question: "Can I manage my monthly budget with ExpenseAll?",
     answer:
-      "Yes. Set weekly or monthly spending budgets and follow how much of the planned amount you have used.",
+      "Yes. ExpenseAll supports weekly and monthly budgets so you can organize spending and monitor your expenses.",
   },
 ];
 

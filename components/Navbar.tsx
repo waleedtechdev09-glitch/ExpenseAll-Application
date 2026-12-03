@@ -49,7 +49,6 @@ const Navbar: React.FC<NavbarProps> = ({
       let current = "";
 
       const sectionToTab: Record<string, string> = {
-        reviews: "#reviews",
         pricing: "#pricing",
         faqs: "#faqs",
       };

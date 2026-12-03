@@ -18,7 +18,6 @@ export const BRAND_INFO: BrandConfig = {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Features", href: "/features" },
-  { label: "Reviews", href: "#reviews" },
   { label: "Blog", href: "/blog" },
   { label: "Download", href: "/download" },
 ];
