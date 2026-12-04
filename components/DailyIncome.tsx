@@ -3,33 +3,11 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeftRight, Receipt, Wallet } from "lucide-react";
-
-const FEATURES = [
-  {
-    iconSrc: "/assets/record-income-icon.svg",
-    icon: Wallet,
-    heading: "Record Your Income",
-    description:
-      "Add salary payments or other money you receive. Keep your income records together with your regular expense entries.",
-  },
-  {
-    iconSrc: "/assets/record-expense-icon.svg",
-    icon: Receipt,
-    heading: "Record Your Expenses",
-    description:
-      'Simply say, "Spent Rs. 500 on groceries today." The app understands your command, extracts the details, and prepares the transaction for confirmation.',
-  },
-  {
-    iconSrc: "/assets/review-icon.svg",
-    icon: ArrowLeftRight,
-    heading: "Review Your Transfers",
-    description:
-      "See recorded transfers alongside your other transactions. Keep track of money movement without confusing it with everyday spending.",
-  },
-];
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 const DailyIncome = () => {
+  const c = useContent("home.dailyIncome");
   return (
     <section
       id="daily-income"
@@ -39,32 +17,22 @@ const DailyIncome = () => {
         {/* ==================== TEXT ==================== */}
         <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left">
           <h2 className="font-manrope text-4xl md:text-[42px] lg:text-[46px] font-normal tracking-tight leading-[1.15] mb-5">
-            Track Daily{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Income
-            </span>{" "}
-            and{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Expenses
-            </span>{" "}
-            in One Place
+            <RichText text={c.title} />
           </h2>
 
           <p className="font-lato text-white/90 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-10">
-            <span className="font-semibold text-white">ExpenseAll</span> works as an{" "}
-            <span className="font-semibold text-white">Income and Expense Tracker</span>{" "}
-            so you can review both sides of your everyday finances.
+            <RichText text={c.intro} />
           </p>
 
           <div className="flex flex-col gap-7 w-full max-w-xl">
-            {FEATURES.map(({ iconSrc, icon: Icon, heading, description }) => (
-              <div key={heading} className="flex items-start gap-4">
+            {c.features.map(({ iconSrc, icon: Icon, heading, description }, i) => (
+              <div key={i} className="flex items-start gap-4">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center">
                   {iconSrc ? (
                     <Image src={iconSrc} alt="" width={22} height={22} />
-                  ) : (
+                  ) : Icon ? (
                     <Icon size={20} className="text-cyan-400" />
-                  )}
+                  ) : null}
                 </div>
                 <div className="flex flex-col">
                   <h3 className="font-manrope text-lg md:text-xl font-semibold text-white mb-1">
@@ -96,7 +64,7 @@ const DailyIncome = () => {
               }}
             />
             <Image
-              src="/assets/daily-income.svg"
+              src={c.image}
               alt="ExpenseAll app showing income and expense transactions"
               fill
               className="object-contain"

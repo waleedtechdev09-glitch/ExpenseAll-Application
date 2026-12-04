@@ -2,9 +2,12 @@
 
 import React, { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { FEATURE_FAQS, FeatureFAQItem } from "@/config/features";
+import type { FeatureFAQItem } from "@/config/features";
+import { useContent } from "@/components/ContentProvider";
 
-const FeatureFAQ = ({ items = FEATURE_FAQS }: { items?: FeatureFAQItem[] }) => {
+const FeatureFAQ = ({ items: itemsProp }: { items?: readonly FeatureFAQItem[] }) => {
+  const { FEATURE_FAQS } = useContent("features");
+  const items = itemsProp ?? FEATURE_FAQS;
   const [active, setActive] = useState<number>(0);
 
   return (

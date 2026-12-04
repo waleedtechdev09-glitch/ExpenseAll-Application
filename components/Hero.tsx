@@ -4,13 +4,16 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { HERO_DATA, HeroConfig } from "../config/hero";
+import type { HeroConfig } from "../config/hero";
+import { useContent } from "@/components/ContentProvider";
 
 interface HeroProps {
   data?: HeroConfig;
 }
 
-const Hero: React.FC<HeroProps> = ({ data = HERO_DATA }) => {
+const Hero: React.FC<HeroProps> = ({ data: dataProp }) => {
+  const savedHero = useContent("hero");
+  const data = dataProp ?? savedHero;
   return (
     <section className="relative w-full md:mt-18 mt-18 lg:mt-4 text-white flex items-center pt-6 sm:pt-10 md:pt-14 lg:pt-20 pb-2 sm:pb-6 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-24 bg-transparent md:min-h-[70vh]">
       {/* Background Glow */}
@@ -20,12 +23,11 @@ const Hero: React.FC<HeroProps> = ({ data = HERO_DATA }) => {
         {/* Left Content */}
         <div className="md:col-span-1 lg:col-span-7 xl:col-span-6 flex flex-col justify-center items-start text-left">
           <h1 className=" text-4xl sm:text-4xl md:text-[42px] lg:text-[56px] xl:text-[50px] font-normal tracking-tight leading-[1.15] mb-5">
-            Expense Tracker App for {""}
-            {/* <br /> */}
-            {/* <span className="text-white">of </span> */}
+            {data.titlePrefix}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Everyday Spending.
+              {data.highlightedText}
             </span>
+            {data.titleSuffix}
           </h1>
 
           <p className="font-lato text-white/90 text-sm sm:text-[15px] md:text-[15px] lg:text-[17px] leading-relaxed max-w-md md:max-w-lg lg:max-w-xl mb-8">

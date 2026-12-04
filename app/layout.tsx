@@ -6,11 +6,17 @@ import "@/app/globals.css";
 import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { ContentProvider } from "@/components/ContentProvider";
+import { getSavedContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "ExpenseAll ",
-  description: "Manage your expenses efficiently with ExpenseAll.",
-};
+// Content edited in /admin is cached and refreshed on save (see /api/revalidate),
+// with a periodic refresh as a safety net.
+export const revalidate = 300;
+
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("home");
+}
 
 // Load Montserrat for the entire application
 const montserrat = Montserrat({
@@ -19,20 +25,23 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const savedContent = await getSavedContent();
+
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} overflow-x-hidden`}
+      className={`${montserrat.variable} overflow-x-clip`}
     >
       <body
-        className="min-h-screen bg-[#081B3A] text-slate-100 flex flex-col font-sans relative overflow-x-hidden"
+        className="min-h-screen bg-[#081B3A] text-slate-100 flex flex-col font-sans relative overflow-x-clip"
         suppressHydrationWarning
       >
+        <ContentProvider value={savedContent}>
         <SiteChrome>
           {children}
           <ToastContainer
@@ -47,6 +56,7 @@ export default function RootLayout({
             theme="light"
           />
         </SiteChrome>
+        </ContentProvider>
       </body>
     </html>
   );

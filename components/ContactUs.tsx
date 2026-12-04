@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import { useContent } from "@/components/ContentProvider";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { toast } from "react-toastify";
 
 const ContactUs = () => {
   const [loading, setLoading] = useState(false);
+  const c = useContent("contact");
 
   const handleSubmit = async (
     e: React.SubmitEvent<HTMLFormElement>
@@ -53,7 +55,7 @@ const ContactUs = () => {
 
       // Success toast
       toast.success(
-        "Your message has been sent successfully!"
+        c.successMessage
       );
     } catch (err) {
       console.error("Contact form error:", err);
@@ -77,13 +79,11 @@ const ContactUs = () => {
           {/* ================= LEFT SIDE ================= */}
           <div>
             <h2 className="font-manrope text-white text-4xl md:text-5xl font-medium">
-              Get in Touch
+              {c.title}
             </h2>
 
             <p className="font-lato text-gray-300 mt-5 font-normal text-sm md:text-base leading-8 max-w-xl">
-              Have questions about Expense Tracker? We'd love to hear from you.
-              Fill out the form below, and our team will get back to you as soon
-              as possible.
+              {c.intro}
             </p>
 
             <form
@@ -93,14 +93,14 @@ const ContactUs = () => {
               {/* ================= NAME ================= */}
               <div>
                 <label className="block text-sm text-gray-300 mb-2">
-                  Full Name{" "}
+                  {c.nameLabel}{" "}
                   <span className="text-red-400">*</span>
                 </label>
 
                 <input
                   type="text"
                   name="name"
-                  placeholder="John Doe"
+                  placeholder={c.namePlaceholder}
                   required
                   className="w-full h-12 rounded-md bg-white/10 border border-white/5 px-4 text-white placeholder:text-gray-400 outline-none focus:border-[#6C63FF] transition"
                 />
@@ -109,14 +109,14 @@ const ContactUs = () => {
               {/* ================= EMAIL ================= */}
               <div>
                 <label className="block text-sm text-gray-300 mb-2">
-                  Email Address{" "}
+                  {c.emailLabel}{" "}
                   <span className="text-red-400">*</span>
                 </label>
 
                 <input
                   type="email"
                   name="email"
-                  placeholder="Enter Email Address"
+                  placeholder={c.emailPlaceholder}
                   required
                   className="w-full h-12 rounded-md bg-white/10 border border-white/5 px-4 text-white placeholder:text-gray-400 outline-none focus:border-[#6C63FF] transition"
                 />
@@ -125,13 +125,13 @@ const ContactUs = () => {
               {/* ================= SUBJECT ================= */}
               <div>
                 <label className="block text-sm text-gray-300 mb-2">
-                  Subject
+                  {c.subjectLabel}
                 </label>
 
                 <input
                   type="text"
                   name="subject"
-                  placeholder="Enter Subject"
+                  placeholder={c.subjectPlaceholder}
                   className="w-full h-12 rounded-md bg-white/10 border border-white/5 px-4 text-white placeholder:text-gray-400 outline-none focus:border-[#6C63FF] transition"
                 />
               </div>
@@ -139,13 +139,13 @@ const ContactUs = () => {
               {/* ================= MESSAGE ================= */}
               <div>
                 <label className="block text-sm text-gray-300 mb-2">
-                  Message
+                  {c.messageLabel}
                 </label>
 
                 <textarea
                   name="message"
                   rows={5}
-                  placeholder="Enter your message..."
+                  placeholder={c.messagePlaceholder}
                   required
                   className="w-full rounded-md bg-white/10 border border-white/5 p-4 text-white placeholder:text-gray-400 outline-none resize-none focus:border-[#6C63FF] transition"
                 />
@@ -161,7 +161,7 @@ const ContactUs = () => {
                   <Loader2 className="w-4 h-4 animate-spin" />
                 )}
 
-                {loading ? "Sending..." : "Send"}
+                {loading ? c.sendingLabel : c.buttonLabel}
               </button>
             </form>
           </div>
@@ -187,7 +187,7 @@ const ContactUs = () => {
             }}
           >
             <img
-              src="/assets/illustration.png"
+              src={c.illustrationImage}
               alt="Contact Illustration"
               className="w-[420px] xl:w-[500px] h-auto object-contain"
             />

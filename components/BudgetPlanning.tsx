@@ -3,39 +3,20 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 type Feature = {
   iconSrc: string;
   heading: string;
   description: string;
 };
 
-const BUDGET_FEATURES: Feature[] = [
-  {
-    iconSrc: "/assets/spending-icon.svg",
-    heading: "Set Your Spending Budget",
-    description:
-      "Create a budget for a week or month. Choose an amount that makes sense for your income and regular expenses.",
-  },
-  {
-    iconSrc: "/assets/progress-icon.svg",
-    heading: "Follow Your Budget Progress",
-    description:
-      "Check how much of your planned budget you have used. See how your recorded purchases affect the amount left.",
-  },
-  {
-    iconSrc: "/assets/spending-habits.svg",
-    heading: "Review Your Spending Habits",
-    description:
-      "Look at your spending over time. Find categories where you may need to make changes in the next budget.",
-  },
-];
-
-const FeatureList = ({ features }: { features: Feature[] }) => (
+const FeatureList = ({ features }: { features: readonly Feature[] }) => (
   <div className="flex flex-col gap-7 w-full max-w-xl">
-    {features.map(({ iconSrc, heading, description }) => (
-      <div key={heading} className="flex items-start gap-4">
+    {features.map(({ iconSrc, heading, description }, i) => (
+      <div key={i} className="flex items-start gap-4">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center">
-          <Image src={iconSrc} alt="" width={22} height={22} />
+          {iconSrc && <Image src={iconSrc} alt="" width={22} height={22} />}
         </div>
         <div className="flex flex-col">
           <h3 className="font-manrope text-lg md:text-xl font-semibold text-white mb-1">
@@ -51,6 +32,7 @@ const FeatureList = ({ features }: { features: Feature[] }) => (
 );
 
 const BudgetPlanning = () => {
+  const c = useContent("home.budget");
   return (
     <section
       id="budget-planning"
@@ -59,20 +41,14 @@ const BudgetPlanning = () => {
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left">
           <h2 className="font-manrope text-4xl md:text-[42px] lg:text-[46px] font-normal tracking-tight leading-[1.15] mb-5">
-            Plan Weekly and Monthly{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Budgets
-            </span>
+            <RichText text={c.title} />
           </h2>
 
           <p className="font-lato text-white/90 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-10">
-            Tracking expenses shows where your money went. A budget helps you decide how much you want to
-            spend before the month is over. ExpenseAll combines expense records with{" "}
-            <span className="font-semibold text-white">Budget Planning</span> so you can follow your
-            spending more easily.
+            <RichText text={c.intro} />
           </p>
 
-          <FeatureList features={BUDGET_FEATURES} />
+          <FeatureList features={c.features} />
         </div>
 
         <motion.div
@@ -91,7 +67,7 @@ const BudgetPlanning = () => {
               }}
             />
             <Image
-              src="/assets/budget.svg"
+              src={c.image}
               alt="ExpenseAll budget planning screen"
               fill
               className="object-contain"

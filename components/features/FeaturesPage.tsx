@@ -3,20 +3,17 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { HERO_DATA } from "@/config/hero";
-import {
-  DAILY_OPTIONS,
-  FEATURE_GRID,
-  HOW_IT_WORKS_STEPS,
-  INCOME_BUDGET_STEPS,
-  OFFLINE_STEPS,
-  RECORD_OPTIONS,
-  SPENDING_CARDS,
-  FeatureGridItem,
-  FeatureStep,
-} from "@/config/features";
+import type { FeatureGridItem, FeatureStep } from "@/config/features";
 import FeatureFAQ from "@/components/features/FeatureFAQ";
 import RevealOnScroll from "@/components/features/RevealOnScroll";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
+
+const usePageContent = () => {
+  const HERO_DATA = useContent("hero");
+  const page = useContent("features");
+  return { HERO_DATA, ...page };
+};
 
 // ---------- Shared helpers ----------
 
@@ -53,7 +50,9 @@ const PANEL =
 
 // ---------- Hero ----------
 
-const FeaturesHero = () => (
+const FeaturesHero = () => {
+  const { HERO_DATA, PAGE_TEXT: t } = usePageContent();
+  return (
   <section className="relative w-full mt-18 lg:mt-4 text-whitepx-4 sm:px-6 md:px-8 lg:px-12 xl:px-24 pt-6 sm:pt-10 md:pt-14 lg:pt-20 pb-6 sm:pb-8">
     <div className="absolute right-[-10%] md:right-[-6%] top-[12%] md:top-[18%] w-[280px] sm:w-[420px] md:w-[500px] lg:w-[600px] h-[280px] sm:h-[420px] md:h-[500px] lg:h-[600px] bg-blue-900/15 rounded-full blur-[90px] sm:blur-[120px] md:blur-[140px] pointer-events-none z-0" />
 
@@ -61,16 +60,13 @@ const FeaturesHero = () => (
       <div data-reveal="right" className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left">
         <h1 className="font-manrope text-4xl md:text-[42px] lg:text-[50px] xl:text-[54px] font-normal tracking-tight leading-[1.15] mb-5">
           <span className="block">
-            Explore <span className="text-cyan-400 font-bold">ExpenseAll</span>
+            <RichText text={t.heroTitleLine1} hl="text-cyan-400 font-bold" />
           </span>
-          <span className="block">Expense Tracker App Features</span>
+          <span className="block"><RichText text={t.heroTitleLine2} hl="text-cyan-400 font-bold" /></span>
         </h1>
 
         <p className="font-lato text-white/90 text-sm sm:text-[15px] lg:text-[17px] leading-relaxed max-w-md lg:max-w-xl mb-8">
-          Explore ExpenseAll&apos;s expense tracker app features to find a way of
-          managing money that works for you. Add purchases manually, scan
-          receipts with AI or speak your expenses. You can also follow your
-          budget and review where your money goes.
+          {t.heroText}
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
@@ -80,13 +76,13 @@ const FeaturesHero = () => (
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full bg-[#6C63FF] hover:bg-[#5B54E8] text-white text-sm font-medium font-lato shadow-lg shadow-[#6C63FF]/20 transition-all duration-300 hover:scale-[1.03]"
           >
-            <span>Download Expense All</span>
+            <span>{t.heroPrimaryButton}</span>
           </a>
           <a
             href="#features-grid"
             className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full border border-white/25 bg-white/5 hover:bg-white/10 text-white text-sm font-medium font-lato transition-all duration-300"
           >
-            <span>Browse Features</span>
+            <span>{t.heroSecondaryButton}</span>
           </a>
         </div>
       </div>
@@ -116,7 +112,8 @@ const FeaturesHero = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 // ---------- Feature grid ----------
 
@@ -160,6 +157,7 @@ const FeatureCard = ({
 };
 
 const FeatureGridSection = () => {
+  const { FEATURE_GRID, PAGE_TEXT: t } = usePageContent();
   const topRow = FEATURE_GRID.slice(0, 3);
   const bottomRow = FEATURE_GRID.slice(3);
 
@@ -170,16 +168,16 @@ const FeatureGridSection = () => {
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          before="Everything You Need to"
-          highlight="Track Expenses"
-          subtitle="ExpenseAll offers personal expense-tracking features for recording purchases, organizing transactions, and understanding your spending."
+          before={t.gridTitleBefore}
+          highlight={t.gridTitleHighlight}
+          subtitle={t.gridSubtitle}
         />
 
         {/* Desktop: rows are flex; first card is the wide highlight and any hovered card grows to the same width (see .feature-cell in globals.css) */}
         <div className="feature-row grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
           {topRow.map((item, i) => (
             <div
-              key={item.title}
+              key={i}
               className={`feature-cell flex ${i === 0 ? "feature-cell--wide md:col-span-2 lg:col-span-1" : ""}`}
             >
               <FeatureCard item={item} highlighted={i === 0} />
@@ -188,8 +186,8 @@ const FeatureGridSection = () => {
         </div>
 
         <div className="feature-row grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-          {bottomRow.map((item) => (
-            <div key={item.title} className="feature-cell flex">
+          {bottomRow.map((item, i) => (
+            <div key={i} className="feature-cell flex">
               <FeatureCard item={item} />
             </div>
           ))}
@@ -201,7 +199,9 @@ const FeatureGridSection = () => {
 
 // ---------- Record expenses ----------
 
-const RecordExpensesSection = () => (
+const RecordExpensesSection = () => {
+  const { RECORD_OPTIONS, PAGE_TEXT: t } = usePageContent();
+  return (
   <section
     id="record-expenses"
     className="relative w-full text-white px-4 sm:px-6 md:px-12 lg:px-24 pt-6 md:pt-8 pb-8 md:pb-10 scroll-mt-24"
@@ -209,16 +209,15 @@ const RecordExpensesSection = () => (
     <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
       <div data-reveal="right" className="lg:col-span-6 flex flex-col">
         <h2 className="font-manrope text-3xl sm:text-4xl md:text-[42px] font-normal tracking-tight leading-[1.15] text-white mb-4">
-          <span className="text-[#62E4F5]">Record</span> Expenses Your Way
+          <RichText text={t.recordTitle} hl="text-[#62E4F5]" />
         </h2>
         <p className="font-lato text-slate-300 text-sm sm:text-[15px] md:text-base leading-relaxed mb-8 max-w-xl">
-          Different purchases call for different ways of recording them.
-          ExpenseAll gives you three simple options for adding everyday expenses.
+          {t.recordIntro}
         </p>
 
         <div className="flex flex-col">
-          {RECORD_OPTIONS.map((opt) => (
-            <div key={opt.title} className="py-5 first:pt-0 border-b border-white/10 last:border-b-0">
+          {RECORD_OPTIONS.map((opt, i) => (
+            <div key={i} className="py-5 first:pt-0 border-b border-white/10 last:border-b-0">
               <h3 className="font-manrope text-base sm:text-lg font-semibold text-white mb-1.5">
                 {opt.title}
               </h3>
@@ -230,9 +229,7 @@ const RecordExpensesSection = () => (
         </div>
 
         <p className="font-lato text-slate-300 text-sm leading-relaxed mt-6 max-w-xl">
-          Choose the method that suits you. All three methods help you keep your
-          recorded spending together. Receipt scanning and voice recognition
-          require an internet connection.
+          {t.recordFooter}
         </p>
       </div>
 
@@ -243,7 +240,7 @@ const RecordExpensesSection = () => (
             style={{ background: "linear-gradient(135deg, #4FD1FF 0%, #6C63FE 100%)" }}
           />
           <Image
-            src="/assets/your-way.svg"
+            src={t.recordImage}
             alt="Add, scan and voice expense screens"
             fill
             className="object-contain"
@@ -253,11 +250,14 @@ const RecordExpensesSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ---------- Daily expenses ----------
 
-const DailyExpensesSection = () => (
+const DailyExpensesSection = () => {
+  const { DAILY_OPTIONS, PAGE_TEXT: t } = usePageContent();
+  return (
   <section
     id="daily-expenses"
     className="relative w-full text-white px-4 sm:px-6 md:px-12 lg:px-24 pt-6 md:pt-8 pb-8 md:pb-10 scroll-mt-24"
@@ -270,7 +270,7 @@ const DailyExpensesSection = () => (
             style={{ background: "linear-gradient(135deg, #4FD1FF 0%, #6C63FE 100%)" }}
           />
           <Image
-            src="/assets/organized.svg"
+            src={t.dailyImage}
             alt="ExpenseAll daily expense and transaction screens"
             fill
             className="object-contain"
@@ -281,16 +281,15 @@ const DailyExpensesSection = () => (
 
       <div data-reveal="right" className="order-1 lg:order-2 lg:col-span-6 flex flex-col">
         <h2 className="font-manrope text-3xl sm:text-4xl md:text-[42px] font-normal tracking-tight leading-[1.15] text-white mb-4">
-          Keep Daily Expenses <span className="text-[#62E4F5]">Organized</span>
+          <RichText text={t.dailyTitle} hl="text-[#62E4F5]" />
         </h2>
         <p className="font-lato text-slate-300 text-sm sm:text-[15px] md:text-base leading-relaxed mb-8 max-w-xl">
-          A daily expense tracker helps you see how small purchases add up.
-          ExpenseAll keeps your recorded transactions in one place.
+          {t.dailyIntro}
         </p>
 
         <div className="flex flex-col">
-          {DAILY_OPTIONS.map((opt) => (
-            <div key={opt.title} className="py-5 first:pt-0 border-b border-white/10 last:border-b-0">
+          {DAILY_OPTIONS.map((opt, i) => (
+            <div key={i} className="py-5 first:pt-0 border-b border-white/10 last:border-b-0">
               <h3 className="font-manrope text-base sm:text-lg font-semibold text-white mb-1.5">
                 {opt.title}
               </h3>
@@ -303,27 +302,24 @@ const DailyExpensesSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ---------- Income / budget / offline ----------
 
 const StepsPanel = ({
   id,
   icon,
-  titleBefore,
-  titleHighlight,
-  titleAfter,
+  title,
   intro,
   steps,
   stepIds,
 }: {
   id: string;
   icon: React.ReactNode;
-  titleBefore: string;
-  titleHighlight: string;
-  titleAfter: string;
+  title: string;
   intro: string;
-  steps: FeatureStep[];
+  steps: readonly FeatureStep[];
   stepIds?: Record<number, string>;
 }) => (
   <div id={id} className="rounded-2xl bg-white/10 p-6 sm:p-8 lg:p-10 flex flex-col gap-6 scroll-mt-24">
@@ -332,7 +328,7 @@ const StepsPanel = ({
         {icon}
       </div>
       <h2 className="font-manrope text-2xl sm:text-3xl md:text-[34px] font-normal tracking-tight leading-tight text-white">
-        {titleBefore} <span className="text-[#62E4F5]">{titleHighlight}</span> {titleAfter}
+        <RichText text={title} hl="text-[#62E4F5]" />
       </h2>
     </div>
     <p className="font-lato text-slate-200 text-sm sm:text-[15px] leading-relaxed">
@@ -341,7 +337,7 @@ const StepsPanel = ({
     <div className="flex flex-col">
       {steps.map((step, i) => (
         <div
-          key={step.title}
+          key={i}
           id={stepIds?.[i]}
           className="py-5 first:pt-0 border-b border-white/10 last:border-b-0 scroll-mt-24"
         >
@@ -357,50 +353,51 @@ const StepsPanel = ({
   </div>
 );
 
-const IncomeOfflineSection = () => (
+const IncomeOfflineSection = () => {
+  const { INCOME_BUDGET_STEPS, OFFLINE_STEPS, PAGE_TEXT: t } = usePageContent();
+  return (
   <section className="relative w-full text-white px-4 sm:px-6 md:px-12 lg:px-24 pt-4 md:pt-6 pb-8 md:pb-10">
     <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
       <StepsPanel
         id="income"
-        icon={<Image src="/assets/explore-icon.svg" alt="" width={22} height={22} />}
-        titleBefore="Manage"
-        titleHighlight="Income"
-        titleAfter="& Plan Budgets"
-        intro="Your financial picture includes both the money you receive and the money you spend. ExpenseAll helps you manage both."
+        icon={<Image src={t.panelIcon} alt="" width={22} height={22} />}
+        title={t.incomeTitle}
+        intro={t.incomeIntro}
         steps={INCOME_BUDGET_STEPS}
         stepIds={{ 1: "budget" }}
       />
       <StepsPanel
         id="offline"
-        icon={<Image src="/assets/explore-icon.svg" alt="" width={22} height={22} />}
-        titleBefore="Track"
-        titleHighlight="Expense"
-        titleAfter="Without Internet"
-        intro="You may lose your internet connection while travelling or shopping. ExpenseAll supports offline expense tracking for regular purchases."
+        icon={<Image src={t.panelIcon} alt="" width={22} height={22} />}
+        title={t.offlineTitle}
+        intro={t.offlineIntro}
         steps={OFFLINE_STEPS}
       />
     </div>
   </section>
-);
+  );
+};
 
 // ---------- Understand spending ----------
 
-const UnderstandSpendingSection = () => (
+const UnderstandSpendingSection = () => {
+  const { SPENDING_CARDS, PAGE_TEXT: t } = usePageContent();
+  return (
   <section
     id="understand-spending"
     className="relative w-full bg-[#0A1D3B] text-white px-4 sm:px-6 md:px-12 lg:px-24 py-14 md:py-20 scroll-mt-24"
   >
     <div className="max-w-7xl mx-auto">
       <SectionHeading
-        before="Understand Your"
-        highlight="Spending"
-        subtitle="Saving an expense is useful. Knowing what your expenses mean can help you plan your money more carefully."
+        before={t.spendingTitleBefore}
+        highlight={t.spendingTitleHighlight}
+        subtitle={t.spendingSubtitle}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-        {SPENDING_CARDS.map((card) => (
+        {SPENDING_CARDS.map((card, i) => (
           <div
-            key={card.title}
+            key={i}
             className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,#142B50_0%,#0A1C37_100%)] p-6 sm:p-7 md:p-8 flex flex-col gap-4"
           >
             <h3 className="font-manrope text-base sm:text-lg lg:text-xl font-semibold text-white leading-snug md:whitespace-nowrap">
@@ -414,17 +411,18 @@ const UnderstandSpendingSection = () => (
       </div>
 
       <p className="font-lato text-center text-[#FFFFFFE5] text-sm md:text-base leading-relaxed mt-10 mx-auto md:whitespace-nowrap">
-        For example, your monthly report might show that food purchases cost
-        more than you expected. You can use that information to plan next
-        month&apos;s spending.
+        {t.spendingFooter}
       </p>
     </div>
   </section>
-);
+  );
+};
 
 // ---------- How features work together ----------
 
-const HowItWorksSection = () => (
+const HowItWorksSection = () => {
+  const { HOW_IT_WORKS_STEPS, PAGE_TEXT: t } = usePageContent();
+  return (
   <section
     id="how-it-works"
     className="relative w-full text-white px-4 sm:px-6 md:px-12 lg:px-24 pt-8 md:pt-10 pb-6 md:pb-8 scroll-mt-24"
@@ -432,18 +430,17 @@ const HowItWorksSection = () => (
     <div className="max-w-7xl mx-auto">
       <div className="mb-10 md:mb-12">
         <h2 className="font-manrope text-3xl sm:text-4xl md:text-[42px] font-normal tracking-tight leading-[1.15]">
-          How <span className={GRADIENT_TEXT}>ExpenseAll</span> Features Work Together
+          <RichText text={t.howTitle} hl={GRADIENT_TEXT} />
         </h2>
         <p className="font-lato text-slate-300 text-sm sm:text-[15px] md:text-base leading-relaxed mt-4 md:whitespace-nowrap">
-          You do not need to use every feature at once. Start with the tools
-          that match your daily routine.
+          {t.howSubtitle}
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mb-14 md:mb-16">
-        {HOW_IT_WORKS_STEPS.map((step) => (
+        {HOW_IT_WORKS_STEPS.map((step, i) => (
           <div
-            key={step.step}
+            key={i}
             className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,#142B50_0%,#0A1C37_100%)] p-6 sm:p-7 md:p-8 flex flex-col gap-4"
           >
             <h3 className="font-manrope text-base sm:text-lg lg:text-xl font-semibold text-white leading-snug md:whitespace-nowrap">
@@ -460,7 +457,7 @@ const HowItWorksSection = () => (
         {/* Budget summary graph */}
         <div data-reveal="graph" className="relative w-full max-w-[460px] mx-auto lg:mx-0 aspect-[16/10]">
           <Image
-            src="/assets/graph.svg"
+            src={t.graphImage}
             alt="ExpenseAll monthly budget graph"
             fill
             priority
@@ -471,50 +468,41 @@ const HowItWorksSection = () => (
 
         <div>
           <h3 className="font-manrope text-2xl sm:text-3xl font-medium tracking-tight text-white mb-4">
-            Why Use <span className="text-[#62E4F5] font-bold">ExpenseAll?</span>
+            <RichText text={t.whyTitle} hl="text-[#62E4F5] font-bold" />
           </h3>
           <div className="flex flex-col gap-4 font-lato text-slate-300 text-sm sm:text-[15px] leading-relaxed">
-            <p>
-              ExpenseAll brings several everyday money management tools together
-              without making the process difficult.
-            </p>
-            <p>
-              You can record purchases in different ways, review income and
-              expenses, follow budgets and check spending reports. Offline
-              expense tracking also helps when your internet connection is
-              unavailable.
-            </p>
-            <p className="text-white">
-              The goal is simple: keep a clear record of your money so you can
-              make better informed spending decisions.
-            </p>
+            {t.whyParagraphs.map((text, i) => (
+              <p key={i} className={i === t.whyParagraphs.length - 1 ? "text-white" : undefined}>
+                <RichText text={text} />
+              </p>
+            ))}
           </div>
         </div>
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ---------- FAQ + CTA ----------
 
-const FaqSection = () => (
+const FaqSection = () => {
+  const { HERO_DATA, PAGE_TEXT: t } = usePageContent();
+  return (
   <section
     id="faqs"
     className="relative w-full text-white px-4 sm:px-6 md:px-12 lg:px-24 pt-8 md:pt-10 pb-14 md:pb-20 scroll-mt-24"
   >
     <div className="max-w-6xl mx-auto">
-      <SectionHeading before="Frequently Asked" highlight="Questions" />
+      <SectionHeading before={t.faqTitleBefore} highlight={t.faqTitleHighlight} />
       <FeatureFAQ />
 
       <div className={`${PANEL} mt-14 md:mt-20 px-6 py-10 sm:px-10 sm:py-12 text-center`}>
         <h2 className="font-manrope text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-white mb-4">
-          Start Tracking Expenses with <span className={GRADIENT_TEXT}>ExpenseAll</span>
+          <RichText text={t.ctaTitle} hl={GRADIENT_TEXT} />
         </h2>
         <p className="font-lato text-slate-300 text-sm sm:text-[15px] md:text-base leading-relaxed max-w-2xl mx-auto mb-8">
-          Keep your expenses, income and budgets organized in one place. Choose
-          how to record purchases and review your spending whenever you need
-          to. Start with your next expense and build a simple habit of tracking
-          your money.
+          {t.ctaText}
         </p>
 
         <div className="flex flex-row flex-wrap items-center justify-center gap-4">
@@ -547,7 +535,8 @@ const FaqSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ---------- Page ----------
 

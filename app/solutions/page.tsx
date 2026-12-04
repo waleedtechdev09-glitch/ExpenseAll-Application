@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import SolutionsPage from "@/components/solutions/SolutionsPage";
 
-export const metadata: Metadata = {
-  title: "Solutions | ExpenseAll",
-  description:
-    "ExpenseAll solutions for students, households and everyday expense tracking, including budgets, receipt scanning, voice entry and offline tracking.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("solutions");
+}
 
 export default function Solutions() {
   return <SolutionsPage />;

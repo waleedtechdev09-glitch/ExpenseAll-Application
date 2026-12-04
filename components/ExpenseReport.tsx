@@ -3,33 +3,11 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { RefreshCw, Tags, Wallet } from "lucide-react";
-
-const FEATURES = [
-  {
-    iconSrc: "/assets/record-income-icon.svg",
-    icon: Wallet,
-    heading: "View Your Balance",
-    description:
-      "See your total income, total expenses and available balance together.",
-  },
-  {
-    iconSrc: "/assets/record-expense-icon.svg",
-    icon: Tags,
-    heading: "Review Spending Categories",
-    description:
-      "Check the areas where you spend money. Compare everyday costs such as groceries, transport, shopping and bills.",
-  },
-  {
-    iconSrc: "/assets/review-icon.svg",
-    icon: RefreshCw,
-    heading: "Check Monthly Reports",
-    description:
-      "Review your spending over a selected period. Use the information to understand your habits and plan the next month.",
-  },
-];
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 const ExpenseReport = () => {
+  const c = useContent("home.reports");
   return (
     <section
       id="expense-reports"
@@ -42,28 +20,25 @@ const ExpenseReport = () => {
         {/* ==================== TEXT ==================== */}
         <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start text-left">
           <h2 className="font-manrope text-4xl md:text-[38px] lg:text-[40px] xl:text-[42px] font-normal tracking-tight leading-[1.15] mb-5">
-            <span className="whitespace-nowrap">Understand Your Spending with</span>{" "}
+            <span className="whitespace-nowrap">{c.titleLine}</span>{" "}
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Expense Reports
+              {c.titleHighlight}
             </span>
           </h2>
 
           <p className="font-lato text-white/90 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-10">
-            Saving transactions is useful. Understanding what those transactions mean is even more helpful.
-            ExpenseAll provides a financial dashboard and{" "}
-            <span className="font-semibold text-white">Expense Reports</span> to help you review your
-            spending.
+            <RichText text={c.intro} />
           </p>
 
           <div className="flex flex-col gap-7 w-full max-w-xl">
-            {FEATURES.map(({ iconSrc, icon: Icon, heading, description }) => (
-              <div key={heading} className="flex items-start gap-4">
+            {c.features.map(({ iconSrc, icon: Icon, heading, description }, i) => (
+              <div key={i} className="flex items-start gap-4">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center">
                   {iconSrc ? (
                     <Image src={iconSrc} alt="" width={22} height={22} />
-                  ) : (
+                  ) : Icon ? (
                     <Icon size={20} className="text-cyan-400" />
-                  )}
+                  ) : null}
                 </div>
                 <div className="flex flex-col">
                   <h3 className="font-manrope text-lg md:text-xl font-semibold text-white mb-1">
@@ -95,7 +70,7 @@ const ExpenseReport = () => {
               }}
             />
             <Image
-              src="/assets/expense-report.svg"
+              src={c.image}
               alt="ExpenseAll expense reports screen"
               fill
               className="object-contain"

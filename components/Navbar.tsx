@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { NavItem, NAV_ITEMS, BRAND_INFO } from "../config/navigation";
+import type { NavItem } from "../config/navigation";
+import { useContent } from "@/components/ContentProvider";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,15 +12,15 @@ interface NavbarProps {
   brandName?: string;
   logoSrc?: string;
   logoAlt?: string;
-  navItems?: NavItem[];
+  navItems?: readonly NavItem[];
 }
 
-const Navbar: React.FC<NavbarProps> = ({
-  brandName = BRAND_INFO.name,
-  logoSrc = BRAND_INFO.logoSrc,
-  logoAlt = BRAND_INFO.altText || "Brand Logo",
-  navItems = NAV_ITEMS,
-}) => {
+const Navbar: React.FC<NavbarProps> = (props) => {
+  const header = useContent("site.header");
+  const brandName = props.brandName ?? header.brandName;
+  const logoSrc = props.logoSrc ?? header.logoSrc;
+  const logoAlt = props.logoAlt ?? header.logoAlt;
+  const navItems = props.navItems ?? header.navItems;
   const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -207,10 +208,10 @@ const Navbar: React.FC<NavbarProps> = ({
         {/* Desktop CTA Button */}
         <div className="hidden md:block">
           <Link
-            href="/contact-us"
+            href={header.ctaUrl}
             className="inline-flex items-center justify-center gap-2 px-6 h-10 rounded-full bg-[#6C63FF] text-white text-sm font-medium transition-all duration-300 hover:bg-[#5B54E8] hover:shadow-lg hover:shadow-[#6C63FF]/30 active:scale-95"
           >
-            <span>Contact us</span>
+            <span>{header.ctaLabel}</span>
             <ArrowRight size={14} strokeWidth={2.5} />
           </Link>
         </div>
@@ -255,11 +256,11 @@ const Navbar: React.FC<NavbarProps> = ({
           {/* Mobile CTA Button */}
           <div className="pt-3">
             <Link
-              href="/contact-us"
+              href={header.ctaUrl}
               onClick={() => setMobileMenuOpen(false)}
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#6C63FF] text-white font-medium text-sm transition-all active:scale-[0.98] shadow-md shadow-[#6C63FF]/20"
             >
-              <span>Contact us</span>
+              <span>{header.ctaLabel}</span>
               <ArrowRight size={16} strokeWidth={2.5} />
             </Link>
           </div>

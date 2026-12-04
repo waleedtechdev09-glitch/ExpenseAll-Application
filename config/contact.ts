@@ -1,0 +1,16 @@
+export const CONTACT_PAGE = {
+  title: "Get in Touch",
+  intro: "Have questions about Expense Tracker? We'd love to hear from you. Fill out the form below, and our team will get back to you as soon as possible.",
+  nameLabel: "Full Name",
+  namePlaceholder: "John Doe",
+  emailLabel: "Email Address",
+  emailPlaceholder: "Enter Email Address",
+  subjectLabel: "Subject",
+  subjectPlaceholder: "Enter Subject",
+  messageLabel: "Message",
+  messagePlaceholder: "Enter your message...",
+  buttonLabel: "Send",
+  sendingLabel: "Sending...",
+  successMessage: "Your message has been sent successfully!",
+  illustrationImage: "/assets/illustration.png",
+};

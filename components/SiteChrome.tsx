@@ -10,7 +10,8 @@ export default function SiteChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const hideChrome = pathname === "/email-confirm";
+  const hideChrome =
+    pathname === "/email-confirm" || pathname?.startsWith("/admin");
 
   return (
     <>

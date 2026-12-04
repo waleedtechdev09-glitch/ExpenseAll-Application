@@ -4,51 +4,12 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { AudioLines, ScanLine } from "lucide-react";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
-const data = {
-  playStoreUrl: "https://play.google.com/store/apps/details?id=com.elexoft.expenseall.app",
-  playStoreBadge: "/assets/playStore.png",
-  appStoreUrl: "#",
-  appStoreBadge: "/assets/apple.png",
-};
-
-const SCANNER_STEPS = [
-  {
-    title: "Capture Your Receipt",
-    description:
-      "Open the receipt scanner and take a clear picture. You can also select a receipt image from your phone.",
-  },
-  {
-    title: "Check the Details",
-    description:
-      "The app processes the image to identify information such as the store name, amount, date and expense category.",
-  },
-  {
-    title: "Save Your Expense",
-    description:
-      "Check the suggested information before saving it. Review any details that need correction to keep your records correct.",
-  },
-];
-
-const VOICE_STEPS = [
-  {
-    title: "Say What You Spent",
-    description:
-      'For example, say "Spent 500 rupees on groceries today." The app processes your voice and prepares the expense information.',
-  },
-  {
-    title: "Check the Expense Details",
-    description:
-      "Review the suggested amount and category. Make sure the information matches what you said before saving it.",
-  },
-  {
-    title: "Save Your Transaction",
-    description:
-      "Confirm the expense and keep it with your other financial records. You can return to it later through your transaction history.",
-  },
-];
-
-const StoreBadges = () => (
+const StoreBadges = () => {
+  const data = useContent("hero");
+  return (
   <div className="flex flex-row flex-nowrap items-center gap-3 mt-8">
     {/* Google Play */}
     <a
@@ -71,7 +32,11 @@ const StoreBadges = () => (
     </a>
 
     {/* App Store */}
-    <div className="flex items-center justify-center gap-2 sm:gap-3 w-[150px] sm:w-[160px] h-[44px] sm:h-[48px] px-2 sm:px-3 bg-black cursor-pointer border border-white rounded-lg hover:bg-neutral-900 transition-all duration-200 hover:scale-[1.03] select-none">
+    <a
+      href={data.appStoreUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center justify-center gap-2 sm:gap-3 w-[150px] sm:w-[160px] h-[44px] sm:h-[48px] px-2 sm:px-3 bg-black cursor-pointer border border-white rounded-lg hover:bg-neutral-900 transition-all duration-200 hover:scale-[1.03] select-none">
       <div className="relative w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 shrink-0">
         <Image src={data.appStoreBadge} alt="App Store" fill className="object-contain" />
       </div>
@@ -83,14 +48,15 @@ const StoreBadges = () => (
           App Store
         </span>
       </div>
-    </div>
+    </a>
   </div>
-);
+  );
+};
 
-const StepList = ({ steps }: { steps: { title: string; description: string }[] }) => (
+const StepList = ({ steps }: { steps: readonly { title: string; description: string }[] }) => (
   <ul className="mt-6 flex flex-col gap-5 list-disc pl-5 marker:text-cyan-400">
-    {steps.map((step) => (
-      <li key={step.title} className="pl-1">
+    {steps.map((step, i) => (
+      <li key={i} className="pl-1">
         <h4 className="font-manrope text-base md:text-lg font-semibold italic text-white mb-1">
           {step.title}
         </h4>
@@ -103,6 +69,7 @@ const StepList = ({ steps }: { steps: { title: string; description: string }[] }
 );
 
 const AiPoweredFeature = () => {
+  const c = useContent("home.ai");
   return (
     <section
       id="ai-features"
@@ -111,7 +78,7 @@ const AiPoweredFeature = () => {
       {/* Decorative fluid shape, top right (same asset as before) */}
       <div className="hidden lg:block absolute -right-[12%] -top-[4%] w-[420px] h-[420px] pointer-events-none select-none z-0 opacity-90 mix-blend-screen">
         <Image
-          src="/assets/fluid.png"
+          src={c.decorImage}
           alt=""
           width={420}
           height={442}
@@ -123,17 +90,10 @@ const AiPoweredFeature = () => {
         {/* ==================== HEADER ==================== */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <h2 className="font-manrope text-3xl sm:text-4xl md:text-[40px] font-normal tracking-tight leading-tight mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Scan Receipts
-            </span>{" "}
-            and{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Record Expenses
-            </span>{" "}
-            with AI
+            <RichText text={c.title} />
           </h2>
           <p className="font-lato text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed">
-            Let AI simplify expense tracking by instantly processing receipts and voice entries.
+            {c.subtitle}
           </p>
         </div>
 
@@ -143,13 +103,13 @@ const AiPoweredFeature = () => {
             <div className="flex items-center gap-3">
               <ScanLine size={22} className="text-cyan-400" />
               <h3 className="font-manrope text-xl md:text-2xl font-semibold text-white">
-                AI <span className="text-cyan-400">Receipt Scanner</span>
+                <RichText text={c.scannerTitle} hl="text-cyan-400" />
               </h3>
             </div>
             <p className="font-lato italic text-slate-300 text-sm md:text-[15px] leading-relaxed mt-4 max-w-lg">
-              ExpenseAll includes an AI Receipt Scanner that helps turn a receipt image into an expense record.
+              {c.scannerIntro}
             </p>
-            <StepList steps={SCANNER_STEPS} />
+            <StepList steps={c.scannerSteps} />
             <StoreBadges />
           </div>
 
@@ -169,7 +129,7 @@ const AiPoweredFeature = () => {
                 }}
               />
               <Image
-                src="/assets/scanner-image.svg"
+                src={c.scannerImage}
                 alt="ExpenseAll receipt scanner screen"
                 fill
                 className="object-contain"
@@ -190,7 +150,7 @@ const AiPoweredFeature = () => {
           >
             <div className="relative w-[220px] h-[450px] sm:w-[250px] sm:h-[510px] lg:w-[270px] lg:h-[550px] transition-transform duration-500 ease-out hover:scale-[1.02]">
               <Image
-                src="/assets/record-expense.svg"
+                src={c.voiceImage}
                 alt="ExpenseAll voice expense entry screen"
                 fill
                 className="object-contain"
@@ -203,16 +163,15 @@ const AiPoweredFeature = () => {
             <div className="flex items-center gap-3">
               <AudioLines size={22} className="text-indigo-400" />
               <h3 className="font-manrope text-xl md:text-2xl font-semibold text-white">
-                Record Expenses <span className="text-[#818CF8]">Using Your Voice</span>
+                <RichText text={c.voiceTitle} hl="text-[#818CF8]" />
               </h3>
             </div>
-            <p className="font-lato italic text-slate-300 text-sm md:text-[15px] leading-relaxed mt-4 max-w-lg">
-              Sometimes speaking is easier than typing. You can be carrying shopping bags or want to make a quick purchase.
-            </p>
-            <p className="font-lato italic text-slate-300 text-sm md:text-[15px] leading-relaxed mt-3 max-w-lg">
-              With <span className="font-semibold text-white">Voice Expense Entry</span>, you can describe a transaction in your own words.
-            </p>
-            <StepList steps={VOICE_STEPS} />
+            {c.voiceParagraphs.map((text, i) => (
+              <p key={i} className={`font-lato italic text-slate-300 text-sm md:text-[15px] leading-relaxed ${i === 0 ? "mt-4" : "mt-3"} max-w-lg`}>
+                <RichText text={text} />
+              </p>
+            ))}
+            <StepList steps={c.voiceSteps} />
             <StoreBadges />
           </div>
         </div>

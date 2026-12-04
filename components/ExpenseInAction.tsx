@@ -2,13 +2,14 @@
 
 import { Play } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-
-const videos = [
-  { label: "iOS", src: "/videos/expense-all-ios.mp4" },
-  { label: "Android", src: "/videos/expense-all-android.mp4" },
-];
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 const ExpenseInAction = () => {
+  const c = useContent("home.inAction");
+  const videos = c.videos;
+  // Escape a value for use inside an HTML attribute of the iframe document.
+  const attr = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const [expandedVideo, setExpandedVideo] = useState<string | null>(null);
   const iframeRefs = useRef<Record<string, HTMLIFrameElement | null>>({});
@@ -52,11 +53,10 @@ const ExpenseInAction = () => {
     <section id="expense-in-action" className="w-full bg-transparent px-5 py-10 sm:py-12">
       <div className="mx-auto max-w-[850px] text-center">
         <h2 className="text-[24px] font-semibold leading-tight text-white sm:text-[26px]">
-          See <span className="text-cyan-400 font-bold">ExpenseAll</span> in Action
+          <RichText text={c.title} hl="text-cyan-400 font-bold" />
         </h2>
         <p className="mx-auto mt-2 max-w-[540px] text-[14px] leading-[20px] text-white/85 sm:text-[15px]">
-          Experience a smarter, simpler way to manage your money, available on
-          both iOS and Android.
+          {c.subtitle}
         </p>
 
         <div className="mt-7 flex flex-col items-center justify-center gap-7 sm:flex-row sm:gap-10">
@@ -68,7 +68,7 @@ const ExpenseInAction = () => {
                 <iframe
                   ref={(element) => { iframeRefs.current[video.label] = element; }}
                   title={`ExpenseAll on ${video.label}`}
-                  srcDoc={`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:100vw;height:100vh;background:#0E2A5E;display:flex;align-items:center;justify-content:center"><video src="${video.src}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover" onplay="parent.postMessage({type:'expense-video-state',label:'${video.label}',playing:true},'*')" onpause="parent.postMessage({type:'expense-video-state',label:'${video.label}',playing:false},'*')" onended="parent.postMessage({type:'expense-video-state',label:'${video.label}',playing:false,ended:true},'*')"></video><script>window.addEventListener('message',function(event){if(event.data&&event.data.type==='expense-video-play'){document.querySelector('video').play()}else if(event.data&&event.data.type==='expense-video-pause'){document.querySelector('video').pause()}})</script></body></html>`}
+                  srcDoc={`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:100vw;height:100vh;background:#0E2A5E;display:flex;align-items:center;justify-content:center"><video src="${attr(video.src)}"${video.thumbnail ? ` poster="${attr(video.thumbnail)}"` : ""} controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover" onplay="parent.postMessage({type:'expense-video-state',label:'${video.label}',playing:true},'*')" onpause="parent.postMessage({type:'expense-video-state',label:'${video.label}',playing:false},'*')" onended="parent.postMessage({type:'expense-video-state',label:'${video.label}',playing:false,ended:true},'*')"></video><script>window.addEventListener('message',function(event){if(event.data&&event.data.type==='expense-video-play'){document.querySelector('video').play()}else if(event.data&&event.data.type==='expense-video-pause'){document.querySelector('video').pause()}})</script></body></html>`}
                   className="h-full w-full border-0"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen

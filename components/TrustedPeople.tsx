@@ -1,5 +1,7 @@
 "use client";
 import React from "react";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 const StarIcon = () => (
   <svg
@@ -13,59 +15,19 @@ const StarIcon = () => (
   </svg>
 );
 
-const testimonials = [
-  {
-    name: "Jessica John",
-    platform: "iOS App Store",
-    review:
-      "The easiest expense tracker I've ever used. The AI receipt scanner saves me so much time, and the budgeting tools help me stay on track every month. Everything feels simple and intuitive.",
-  },
-  {
-    name: "Clément",
-    platform: "Google Play Store",
-    review:
-      "The interface feels polished, the performance is smooth, and the insights help me make better financial decisions every month.",
-  },
-  {
-    name: "FortierP",
-    platform: "Google Play Store",
-    review:
-      "Smart, secure, and beautifully designed. The insights and spending reports have completely changed the way I manage my money. Highly recommended for anyone serious about budgeting.",
-  },
-  {
-    name: "Theodore",
-    platform: "iOS App Store",
-    review:
-      "I love how it combines budgeting, bill reminders, multiple accounts, and AI automation in one beautifully designed app. It keeps my finances organized without any hassle.",
-  },
-  {
-    name: "Maya",
-    platform: "iOS App Store",
-    review:
-      "I can record expenses using my voice while driving or shopping. The app is fast, accurate, and works even when I'm offline.",
-  },
-  {
-    name: "Luke ",
-    platform: "iOS App Store",
-    review:
-      "The interface is modern, clean, and intuitive. I was able to start tracking my finances within minutes.",
-  },
-];
-
 const TrustedPeople = () => {
+  const c = useContent("home.testimonials");
   return (
     <section id="reviews" className="relative overflow-hidden lg:py-20 xl:py-16 md:py-14 py-10">
       <div className="relative max-w-7xl mx-auto px-5">
         {/* Heading - Left aligned on mobile, center on larger screens */}
         <div className="text-left md:text-center mb-14">
           <h2 className="font-manrope text-4xl md:text-4xl lg:text-3xl xl:text-4xl font-medium text-white leading-tight">
-            <span className="text-cyan-400 font-bold">Trusted by People</span>{" "}
-            Who Value Every Rupee
+            <RichText text={c.title} hl="text-cyan-400 font-bold" />
           </h2>
 
           <p className="text-gray-300 mt-5 text-base md:text-xl max-w-3xl mx-auto">
-            Built to make everyday money management simpler, faster, and more
-            intuitive.
+            {c.subtitle}
           </p>
         </div>
 
@@ -74,7 +36,7 @@ const TrustedPeople = () => {
             lg:[mask-image:linear-gradient(to_bottom,black_0%,black_55%,transparent_100%)]
             lg:[-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_55%,transparent_100%)]"
         >
-          {testimonials.map((item, index) => (
+          {c.testimonials.map((item, index) => (
 <div
                key={index}
                className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-7 transition duration-300 hover:border-cyan-400/30"

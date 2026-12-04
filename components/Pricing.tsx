@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 const ArrowRightIcon = () => (
   <svg
@@ -20,6 +22,7 @@ const ArrowRightIcon = () => (
 
 const Pricing = () => {
   const [yearly, setYearly] = useState(true);
+  const c = useContent("home.pricing");
 
   return (
     <section
@@ -40,7 +43,7 @@ const Pricing = () => {
         transition={{ duration: 1, ease: "easeOut" }}
       >
         <Image
-          src="/assets/pricing.png" // Reuses the iridescent fluid asset
+          src={c.decorImage} // Reuses the iridescent fluid asset
           alt="Abstract decorative fluid background"
           fill
           className="object-contain"
@@ -51,12 +54,11 @@ const Pricing = () => {
         {/* Heading - Left aligned on mobile, center on larger screens */}
         <div className="text-left md:text-center mb-14">
           <h2 className="text-4xl md:text-4xl font-medium text-white font-manrope">
-            Honest and Thoughtful{" "}
-            <span className="text-cyan-400 font-bold">Pricing</span>
+            <RichText text={c.title} hl="text-cyan-400 font-bold" />
           </h2>
 
           <p className="mt-4 text-gray-300 text-base md:text-xl font-lato">
-            Pay only for what you need, with no surprises.
+            {c.subtitle}
           </p>
         </div>
 
@@ -66,25 +68,30 @@ const Pricing = () => {
           <div className="relative overflow-hidden rounded-3xl bg-white/5 border border-white/10 p-8 pb-0 min-h-[480px] sm:min-h-[520px] md:min-h-[460px] flex flex-col justify-between z-10 backdrop-blur-sm">
             <div>
               <h3 className="text-2xl font-manrope sm:text-3xl font-medium text-white">
-                Try Smart ExpenseAll For{" "}
-                <span className="text-cyan-400 font-semibold">Free</span>
+                <RichText text={c.freeTitle} hl="text-cyan-400 font-semibold" />
               </h3>
 
               <p className="mt-4 max-w-lg font-lato text-gray-300 leading-relaxed text-sm sm:text-base">
-                Discover a smarter way to manage your money. Track expenses, set
-                budgets, explore AI-powered features with a free trial.
+                {c.freeDescription}
               </p>
 
-              <button className="mt-6 sm:mt-8 inline-flex items-center gap-2 rounded-full bg-[#6C63FF] px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-white transition hover:bg-[#5b54ff]">
-                Get Started
-                <ArrowRightIcon />
-              </button>
+              {c.ctaUrl ? (
+                <a href={c.ctaUrl} className="mt-6 sm:mt-8 inline-flex items-center gap-2 rounded-full bg-[#6C63FF] px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-white transition hover:bg-[#5b54ff]">
+                  {c.ctaLabel}
+                  <ArrowRightIcon />
+                </a>
+              ) : (
+                <button className="mt-6 sm:mt-8 inline-flex items-center gap-2 rounded-full bg-[#6C63FF] px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-white transition hover:bg-[#5b54ff]">
+                  {c.ctaLabel}
+                  <ArrowRightIcon />
+                </button>
+              )}
             </div>
 
             {/* Mobile Preview Image — clipped perfectly by the card's rounded bottom border */}
             <div className="relative w-[240px] h-[180px] sm:w-[300px] sm:h-[220px] md:w-[340px] md:h-[250px] shrink-0">
               <Image
-                src="/assets/Drawer.png"
+                src={c.previewImage}
                 alt="Smart ExpenseAll Pro Settings Preview"
                 fill
                 className="object-contain object-bottom"
@@ -95,12 +102,12 @@ const Pricing = () => {
           {/* Right Card */}
           <div className="rounded-3xl border border-white/10 bg-white/5 p-8 flex flex-col items-center justify-center text-center z-10 backdrop-blur-sm">
             <h2 className="text-5xl font-manrope sm:text-6xl font-semibold text-white">
-              ${yearly ? "49.99" : "5.99"}
+              {yearly ? c.yearlyPrice : c.monthlyPrice}
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-gray-300 font-lato">
-              Billed {yearly ? "annually" : "monthly"}{" "}
-              <span className="text-cyan-400 font-semibold">(Save 17%)</span>
+              {yearly ? c.yearlyBilling : c.monthlyBilling}{" "}
+              <span className="text-cyan-400 font-semibold">{c.saveText}</span>
             </p>
 
             {/* Toggle */}
@@ -108,7 +115,7 @@ const Pricing = () => {
               <span
                 className={`font-medium ${!yearly ? "text-white" : "text-gray-400"}`}
               >
-                Monthly
+                {c.monthlyLabel}
               </span>
 
               <button
@@ -127,18 +134,16 @@ const Pricing = () => {
               <span
                 className={`font-medium ${yearly ? "text-white" : "text-gray-400"}`}
               >
-                Yearly
+                {c.yearlyLabel}
               </span>
             </div>
 
             <h4 className="mt-10 sm:mt-12 text-xl font-manrope font-medium text-[#9DB5E0]">
-              No ads. No hidden fees.
+              {c.noteTitle}
             </h4>
 
             <p className="mt-3 max-w-md font-lato text-sm sm:text-base text-[#9DB5E0] leading-relaxed">
-              Enjoy a distraction-free experience with full access to AI-powered
-              expense tracking, smart budgeting, cloud sync, premium analytics,
-              and intelligent insights.
+              {c.noteText}
             </p>
           </div>
         </div>

@@ -4,36 +4,20 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Download, Play, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-// ==================== LEFT SIDE FEATURES ====================
-const LEFT_FEATURE_1_HEADING = "Total Balance";
-const LEFT_FEATURE_1_DESCRIPTION =
-  "Shows your complete financial overview, including available balance, total income, and total expenses in one place.";
-
-const LEFT_FEATURE_2_HEADING = "Transaction History";
-const LEFT_FEATURE_2_DESCRIPTION =
-  "View your latest expenses, income, and transfers in one organized timeline. Search, review, and stay updated on every financial activity.";
-
-const LEFT_FEATURE_3_HEADING = "Voice Expense Entry";
-const LEFT_FEATURE_3_DESCRIPTION =
-  'Simply say: "Spent Rs. 500 on groceries today." The app understands your voice, extracts the details, and prepares the expense for quick confirmation.';
-
-// ==================== RIGHT SIDE FEATURES ====================
-const RIGHT_FEATURE_1_HEADING = "Smart Budget Tracking";
-const RIGHT_FEATURE_1_DESCRIPTION =
-  "Monitor your weekly and monthly budgets in real time. Keep spending under control with clear progress tracking and timely reminders.";
-
-const RIGHT_FEATURE_2_HEADING = "Scan Receipts with AI";
-const RIGHT_FEATURE_2_DESCRIPTION =
-  "Capture any paper receipt using your camera. AI automatically extracts the merchant, amount, date, and category to create an expense entry in seconds.";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 // ==================== DEMO VIDEO MODAL ====================
 const DemoVideoModal = ({
   isOpen,
   onClose,
+  videoSrc,
+  poster,
 }: {
   isOpen: boolean;
   onClose: () => void;
+  videoSrc: string;
+  poster?: string;
 }) => {
   // Lock body scroll while modal is open, close on Escape
   useEffect(() => {
@@ -96,7 +80,8 @@ const DemoVideoModal = ({
             {/* Video */}
             <div className="relative w-full aspect-video bg-black/40">
               <video
-                src="/assets/expense-demo.mp4"
+                src={videoSrc}
+                poster={poster || undefined}
                 controls
                 autoPlay
                 playsInline
@@ -114,6 +99,7 @@ const DemoVideoModal = ({
 
 const PowerfulFeature = () => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const c = useContent("home.trackDaily");
 
   return (
     <section
@@ -140,7 +126,7 @@ const PowerfulFeature = () => {
     "
         />
         <Image
-          src="/assets/3d-shape.png"
+          src={c.decorImage}
           alt="3D Shape"
           fill
           priority
@@ -152,14 +138,10 @@ const PowerfulFeature = () => {
         {/* Header Section */}
         <div className="text-left md:text-center max-w-3xl mx-auto mb-8 md:mb-2 lg:mb-8 xl:mb-8">
           <h2 className="font-manrope text-4xl sm:text-4xl md:text-4xl font-extra-bold tracking-tight mb-3 leading-tight">
-            Track Your {" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold">
-              Daily {" "}
-            </span>
-             Expenses .
+            <RichText text={c.title} hl="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold" />
           </h2>
           <p className="font-lato text-slate-300 text-[15px] sm:text-[17px] font-normal leading-relaxed max-w-2xl mx-auto md:text-center">
-            ExpenseAll helps you keep a record of these purchases so you can understand where your money goes.
+            {c.subtitle}
           </p>
         </div>
 
@@ -169,28 +151,28 @@ const PowerfulFeature = () => {
           <div className="md:col-span-4 pr-0 md:pr-6 lg:pr-10 relative order-2 md:order-1 flex flex-col gap-8 md:gap-0 md:text-right md:items-end min-h-0 md:min-h-[500px] lg:min-h-[600px]">
             <div className="md:absolute xl:mt-4 lg:mt-25 md:mt-26 md:top-0 md:right-0 flex flex-col items-start md:items-end z-30 w-full">
               <h3 className="text-[#22D3EE] font-manrope text-lg md:text-sm lg:text-base xl:text-xl font-semibold mb-1 md:max-w-[280px] lg:max-w-[340px] text-left md:text-right">
-                {LEFT_FEATURE_1_HEADING}
+                {c.leftFeatures[0]?.heading}
               </h3>
               <p className="text-slate-300 font-lato text-sm md:text-xs lg:text-xs xl:text-sm leading-snug md:max-w-[280px] lg:max-w-[340px] text-left md:text-right">
-                {LEFT_FEATURE_1_DESCRIPTION}
+                {c.leftFeatures[0]?.description}
               </p>
             </div>
 
             <div className="md:absolute xl:-mt-12 lg:-mt-8 md:-mt-1 md:top-1/2 md:right-0 md:-translate-y-1/2 flex flex-col items-start md:items-end z-30 w-full">
               <h3 className="text-[#22D3EE] font-manrope text-lg md:text-sm lg:text-base xl:text-xl font-semibold mb-1 md:max-w-[280px] lg:max-w-[340px] text-left md:text-right">
-                {LEFT_FEATURE_2_HEADING}
+                {c.leftFeatures[1]?.heading}
               </h3>
               <p className="text-slate-300 font-lato text-sm md:text-xs lg:text-xs xl:text-sm leading-snug md:max-w-[280px] lg:max-w-[340px] text-left md:text-right">
-                {LEFT_FEATURE_2_DESCRIPTION}
+                {c.leftFeatures[1]?.description}
               </p>
             </div>
 
             <div className="md:absolute xl:mb-27 lg:mb-38 md:mb-24 md:bottom-0 md:right-0 flex flex-col items-start md:items-end z-30 w-full">
               <h3 className="text-[#22D3EE] font-manrope text-lg md:text-sm lg:text-base xl:text-xl font-semibold mb-1 md:max-w-[280px] lg:max-w-[340px] text-left md:text-right">
-                {LEFT_FEATURE_3_HEADING}
+                {c.leftFeatures[2]?.heading}
               </h3>
               <p className="text-slate-300 font-lato text-sm md:text-xs lg:text-xs xl:text-sm leading-snug md:max-w-[280px] lg:max-w-[340px] text-left md:text-right">
-                {LEFT_FEATURE_3_DESCRIPTION}
+                {c.leftFeatures[2]?.description}
               </p>
             </div>
           </div>
@@ -239,7 +221,7 @@ const PowerfulFeature = () => {
 
             <div className="relative w-[190px] h-[390px] lg:w-[260px] lg:h-[530px] xl:w-[310px] xl:h-[630px] transition-transform duration-500 ease-out hover:scale-[1.01] z-10 flex">
               <Image
-                src="/assets/phoneUpdated.svg"
+                src={c.phoneImage}
                 alt="Expense Tracker App UI"
                 fill
                 className="object-contain"
@@ -253,7 +235,7 @@ const PowerfulFeature = () => {
                 onClick={() => setIsDemoOpen(true)}
                 className="flex items-center justify-center gap-2 px-6 md:px-8 h-10 md:h-12 rounded-full bg-[#6C63FF] cursor-pointer text-white text-xs md:text-sm font-medium font-lato hover:bg-[#5B54E8] transition-all duration-300 hover:scale-105 shadow-lg"
               >
-                <span>Watch Demo</span>
+                <span>{c.demoButtonLabel}</span>
                 <Play size={12} fill="currentColor" strokeWidth={0} />
               </button>
             </div>
@@ -263,19 +245,19 @@ const PowerfulFeature = () => {
           <div className="md:col-span-4 relative order-3 flex flex-col gap-8 md:gap-0 min-h-0 md:min-h-[500px] lg:min-h-[600px]">
             <div className="md:absolute xl:mt-28 lg:mt-41 md:mt-38 md:top-0 md:left-0 flex flex-col items-start z-30 w-full">
               <h3 className="text-[#22D3EE] font-manrope text-lg md:text-sm lg:text-sm xl:text-xl font-semibold mb-1 md:max-w-[280px] lg:max-w-[340px] text-left">
-                {RIGHT_FEATURE_1_HEADING}
+                {c.rightFeatures[0]?.heading}
               </h3>
               <p className="text-slate-300 font-lato text-sm md:text-xs lg:text-xs xl:text-sm leading-snug md:max-w-[280px] lg:max-w-[340px] text-left">
-                {RIGHT_FEATURE_1_DESCRIPTION}
+                {c.rightFeatures[0]?.description}
               </p>
             </div>
 
             <div className="md:absolute xl:mt-19 lg:mt-16 md:mt-17 md:top-1/2 md:left-0 md:-translate-y-1/2 flex flex-col items-start z-30 w-full">
               <h3 className="text-[#22D3EE] font-manrope text-lg md:text-sm lg:text-sm xl:text-xl font-semibold mb-1 md:max-w-[280px] lg:max-w-[340px] text-left">
-                {RIGHT_FEATURE_2_HEADING}
+                {c.rightFeatures[1]?.heading}
               </h3>
               <p className="text-slate-300 font-lato text-sm md:text-xs lg:text-xs xl:text-sm leading-snug md:max-w-[280px] lg:max-w-[340px] text-left">
-                {RIGHT_FEATURE_2_DESCRIPTION}
+                {c.rightFeatures[1]?.description}
               </p>
             </div>
           </div>
@@ -289,14 +271,14 @@ const PowerfulFeature = () => {
             onClick={() => setIsDemoOpen(true)}
             className="flex items-center justify-center gap-2 px-8 h-12 rounded-full bg-[#6C63FF] cursor-pointer text-white text-sm font-medium font-lato hover:bg-[#5B54E8] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
           >
-            <span>Watch Demo</span>
+            <span>{c.demoButtonLabel}</span>
             <Play size={13} fill="currentColor" strokeWidth={0} />
           </button>
         </div>
       </div>
 
       {/* Demo Video Modal */}
-      <DemoVideoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
+      <DemoVideoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} videoSrc={c.demoVideoUrl} poster={c.demoThumbnail} />
     </section>
   );
 };

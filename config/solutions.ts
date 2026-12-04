@@ -186,3 +186,45 @@ export const SOLUTION_FAQS: FeatureFAQItem[] = [
       "Yes. Take a photo of a receipt and review the details identified by AI before you save the expense.",
   },
 ];
+
+/** Headings, paragraphs and images on /solutions (supports *highlight*). */
+export const SOLUTIONS_TEXT = {
+  heroTitle: "Personal *Expense Tracker* for Daily and Household Budget Management",
+  heroParagraphs: [
+    "Keep track of your money with ExpenseAll. Record daily expenses, manage income and plan your budget in one simple app. Whether you are a student, overseeing personal spending or looking after household costs, ExpenseAll helps you organise your finances.",
+    "Record purchases manually, scan receipts with AI or use voice entry. You can also manage expenses offline and review your spending history whenever you need it.",
+  ],
+  heroImage: "/assets/solution-mockup.svg",
+  introTitle: "Personal Expense Tracker : Keep Your *Money Organized*",
+  introParagraphs: [
+    "Small purchases can take a big part of your monthly income. Food, shopping, transport and bills all add up. Without proper records, it can be difficult to remember where your money went.",
+    "ExpenseAll works as a personal expense tracker that helps you record income and spending in one place. Review your transactions and check your spending categories to understand your daily financial activity.",
+  ],
+  pakistanTitle: "*Expense Tracker* in Pakistan: Track Every Rupee",
+  pakistanParagraphs: [
+    "From grocery shopping and fuel to mobile top-ups and electricity bills, everyday expenses can add up quickly in Pakistan. Keeping a record of these purchases helps you understand where your money goes.",
+    "ExpenseAll lets you record income and expenses using rupee amounts. For example, you can record Rs. 500 for groceries or Rs. 2,000 for a monthly utility payment. Review your transactions and plan your spending according to your needs.",
+  ],
+  pakistanImage: "/assets/today-expense.svg",
+  pakistanCards: SOLUTION_TRACK_CARDS,
+  budgetTitle: "Plan Weekly and Monthly *Budgets*",
+  budgetText:
+    "Tracking expenses shows where your money went. A budget helps you decide how much you want to spend before the month is over. ExpenseAll combines expense records with Budget Planning so you can follow your spending more easily.",
+  budgetImage: "/assets/budget-phone.svg",
+  recordTitle: "Record Expenses with AI Receipt *Scanning and Voice Entry*",
+  recordText: "Entering every purchase by hand can take time. ExpenseAll offers additional ways to record your expenses.",
+  recordImage: "/assets/scanning.svg",
+  offlineTitle: "Track Expenses Without an *Internet Connection*",
+  offlineParagraphs: [
+    "You may not always have internet access when making a purchase. ExpenseAll supports offline expense recording so you can continue managing regular expenses without an active connection.",
+    "When your internet connection returns, supported changes can sync with your cloud records. AI recognition and cloud synchronisation require an internet connection.",
+  ],
+  offlineImage: "/assets/internet.svg",
+  startTitle: "How to Start Tracking Expenses with *ExpenseAll*",
+  startSubtitle: "Getting started is simple. Follow these steps to organise your financial records.",
+  faqTitleBefore: "Frequently Asked",
+  faqTitleHighlight: "Questions",
+  ctaTitle: "Start Managing Your Money with *ExpenseAll*",
+  ctaText:
+    "Take a clearer look at your daily spending and monthly budget. Record income, organise purchases and review your expenses in one place. Download ExpenseAll and make everyday expense tracking easier.",
+};

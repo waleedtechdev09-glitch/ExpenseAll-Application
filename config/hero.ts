@@ -17,8 +17,8 @@ export interface HeroConfig {
 }
 
 export const HERO_DATA: HeroConfig = {
-  titlePrefix: "Take Control of ",
-  highlightedText: "Every Expense.",
+  titlePrefix: "Expense Tracker App for ",
+  highlightedText: "Everyday Spending.",
   titleSuffix: "",
   description:
     "Keep track of your money without making things complicated. ExpenseAll is a personal expense tracker that helps you record daily spending, manage income and plan your budget in one place.",

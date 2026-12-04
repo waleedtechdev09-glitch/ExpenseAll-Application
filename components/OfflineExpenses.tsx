@@ -3,6 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useContent } from "@/components/ContentProvider";
+import RichText from "@/components/RichText";
 
 type Feature = {
   iconSrc: string;
@@ -10,33 +12,12 @@ type Feature = {
   description: string;
 };
 
-const OFFLINE_FEATURES: Feature[] = [
-  {
-    iconSrc: "/assets/expense-offline-icon.svg",
-    heading: "Add Expenses Offline",
-    description:
-      "Record purchases even when your phone is not connected to the internet. Keep track of spending during travel or in the event of network problems.",
-  },
-  {
-    iconSrc: "/assets/review-record-icon.svg",
-    heading: "Review Your Records",
-    description:
-      "Access supported expense management features while offline. Continue recording daily transactions when a connection is unavailable.",
-  },
-  {
-    iconSrc: "/assets/sync-icon.svg",
-    heading: "Sync When Connected",
-    description:
-      "When your internet connection returns, supported changes can sync with your cloud records.",
-  },
-];
-
-const FeatureList = ({ features }: { features: Feature[] }) => (
+const FeatureList = ({ features }: { features: readonly Feature[] }) => (
   <div className="flex flex-col gap-7 w-full max-w-xl">
-    {features.map(({ iconSrc, heading, description }) => (
-      <div key={heading} className="flex items-start gap-4">
+    {features.map(({ iconSrc, heading, description }, i) => (
+      <div key={i} className="flex items-start gap-4">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center">
-          <Image src={iconSrc} alt="" width={22} height={22} />
+          {iconSrc && <Image src={iconSrc} alt="" width={22} height={22} />}
         </div>
         <div className="flex flex-col">
           <h3 className="font-manrope text-lg md:text-xl font-semibold text-white mb-1">
@@ -52,6 +33,7 @@ const FeatureList = ({ features }: { features: Feature[] }) => (
 );
 
 const OfflineExpenses = () => {
+  const c = useContent("home.offline");
   return (
     <section
       id="offline-expenses"
@@ -60,7 +42,7 @@ const OfflineExpenses = () => {
       {/* Decorative iridescent side graphic */}
       <div className="hidden lg:block absolute left-[-2%] top-[12%] -translate-y-1/2 w-[161px] h-[392px] pointer-events-none select-none opacity-90">
         <Image
-          src="/assets/offline-side.svg"
+          src={c.decorImage}
           alt=""
           fill
           className="object-contain"
@@ -85,7 +67,7 @@ const OfflineExpenses = () => {
               }}
             />
             <Image
-              src="/assets/offline-phone.svg"
+              src={c.image}
               alt="ExpenseAll offline expense tracking screen"
               fill
               className="object-contain"
@@ -97,20 +79,14 @@ const OfflineExpenses = () => {
         {/* ==================== TEXT ==================== */}
         <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left order-1 lg:order-2">
           <h2 className="font-manrope text-4xl md:text-[42px] lg:text-[46px] font-normal tracking-tight leading-[1.15] mb-5">
-            Record Expenses{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-bold">
-              Offline
-            </span>
+            <RichText text={c.title} />
           </h2>
 
           <p className="font-lato text-white/90 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-10">
-            You may not always have a working internet connection. That should not stop you from writing
-            down a purchase. ExpenseAll supports{" "}
-            <span className="font-semibold text-white">Offline Expense Tracking</span> for regular expense
-            management.
+            <RichText text={c.intro} />
           </p>
 
-          <FeatureList features={OFFLINE_FEATURES} />
+          <FeatureList features={c.features} />
         </div>
       </div>
     </section>
