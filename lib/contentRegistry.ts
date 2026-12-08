@@ -10,6 +10,7 @@ import { SITE_FOOTER, SITE_HEADER } from "@/config/site";
 import { CONTACT_PAGE } from "@/config/contact";
 import { PRIVACY_POLICY, TERMS_CONDITIONS } from "@/config/legal";
 import { SEO } from "@/config/seo";
+import { SUBFEATURES } from "@/config/subfeatures";
 
 /**
  * Every section an admin can edit. `defaults` are the values from /config:
@@ -114,6 +115,12 @@ export const CONTENT_SECTIONS = {
       FEATURE_FAQS: features.FEATURE_FAQS,
       PAGE_TEXT: features.FEATURES_TEXT,
     },
+  },
+  subfeatures: {
+    label: "Features Sub-Pages & Dropdown",
+    description:
+      "Each item is one tab in the Features dropdown and its own page at /features/<slug>. Use \"+ Add item\" to add a tab. Leave a field empty to hide that part of the page.",
+    defaults: SUBFEATURES,
   },
   solutions: {
     label: "Solutions Page",

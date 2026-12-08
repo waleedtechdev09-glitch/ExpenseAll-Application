@@ -10,7 +10,7 @@ import { PageHeader, cardClass } from "@/components/admin/ui";
 const GROUPS: { title: string; match: (key: string) => boolean }[] = [
   { title: "Every page", match: (k) => k.startsWith("site.") || k === "seo" },
   { title: "Home page", match: (k) => k === "hero" || k.startsWith("home.") },
-  { title: "Other pages", match: (k) => ["features", "solutions", "download", "blog", "contact"].includes(k) },
+  { title: "Other pages", match: (k) => ["features", "subfeatures", "solutions", "download", "blog", "contact"].includes(k) },
   { title: "Legal pages", match: (k) => k.startsWith("legal.") },
 ];
 

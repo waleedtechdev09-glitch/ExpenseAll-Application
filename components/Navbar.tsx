@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import type { NavItem } from "../config/navigation";
 import { useContent } from "@/components/ContentProvider";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -21,10 +21,15 @@ const Navbar: React.FC<NavbarProps> = (props) => {
   const logoSrc = props.logoSrc ?? header.logoSrc;
   const logoAlt = props.logoAlt ?? header.logoAlt;
   const navItems = props.navItems ?? header.navItems;
+  const subFeatures = useContent("subfeatures");
+  const subFeatureLinks = subFeatures
+    .filter((f) => f.slug && f.label)
+    .map((f) => ({ label: f.label, href: `/features/${f.slug}` }));
   const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuClosed, setMenuClosed] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const clickingRef = useRef(false);
   const scrollStopTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -43,6 +48,11 @@ const Navbar: React.FC<NavbarProps> = (props) => {
         pathname === "/blog"
       ) {
         setActiveTab(pathname);
+        return;
+      }
+      // Sub-feature pages (/features/<slug>) keep the Features tab highlighted.
+      if (pathname.startsWith("/features/")) {
+        setActiveTab("/features");
         return;
       }
 
@@ -191,15 +201,55 @@ const Navbar: React.FC<NavbarProps> = (props) => {
               ? "text-[#4FD1FF] font-semibold"
               : "text-slate-300 hover:text-white";
 
+            // Features gets its dropdown from the admin sub-feature list.
+            const dropdown = item.href === "/features" ? subFeatureLinks : [];
+
             return (
-              <li key={item.href}>
+              <li
+                key={item.href}
+                className="relative group"
+                // Clicking an item closes the dropdown; it opens again on the next hover.
+                onClick={() => setMenuClosed(true)}
+                onMouseLeave={() => setMenuClosed(false)}
+              >
                 <a
                   href={item.href}
                   onClick={handleLinkClick}
-                  className={`transition-colors duration-200 relative py-1 ${linkClass}`}
+                  className={`transition-colors duration-200 relative py-1 inline-flex items-center gap-1 ${linkClass}`}
                 >
                   {item.label}
+                  {dropdown.length > 0 && (
+                    <ChevronDown
+                      size={14}
+                      strokeWidth={2.5}
+                      className="transition-transform duration-200 group-hover:rotate-180"
+                    />
+                  )}
                 </a>
+
+                {dropdown.length > 0 && (
+                  <div
+                    className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 transition-all duration-200 ${
+                      menuClosed
+                        ? "hidden"
+                        : "opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
+                    }`}
+                  >
+                    <ul className="w-64 max-h-[70vh] overflow-y-auto rounded-xl border border-[#374151] bg-[#081B3A] shadow-2xl shadow-black/40 p-2">
+                      {dropdown.map((child) => (
+                        <li key={child.href}>
+                          <a
+                            href={child.href}
+                            onClick={handleLinkClick}
+                            className="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-[#4FD1FF]/10 transition-colors duration-150"
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             );
           })}
