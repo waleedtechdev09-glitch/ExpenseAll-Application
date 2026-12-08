@@ -150,7 +150,9 @@ export default function SubFeaturePage({ page, hero }: { page: SubFeature; hero:
                   className="absolute w-[300px] h-[300px] md:w-[340px] md:h-[340px] lg:w-[400px] lg:h-[400px] rounded-full blur-[110px] opacity-30 pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
                   style={{ background: "linear-gradient(135deg, #4FD1FF 0%, #6C63FE 100%)" }}
                 />
-                <Image src={page.heroImage} alt={page.label} fill priority className="object-contain" sizes="(min-width: 1024px) 45vw, 90vw" />
+                <div className="today-float absolute inset-0">
+                  <Image src={page.heroImage} alt={page.label} fill priority className="object-contain" sizes="(min-width: 1024px) 45vw, 90vw" />
+                </div>
               </div>
             </div>
           )}
