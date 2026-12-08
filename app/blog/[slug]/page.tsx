@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import Markdown from "@/components/blog/Markdown";
 import { getPublishedPost, getPublishedPosts } from "@/lib/blog";
 import { formatPostDate } from "@/lib/blogTypes";
+import { extractFaqs } from "@/lib/markdownFaq";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { getSavedContent } from "@/lib/content";
 import { deepMerge } from "@/lib/deepMerge";
 import { HERO_DATA } from "@/config/hero";
@@ -53,11 +56,24 @@ export default async function BlogPostPage({ params }: Props) {
   const hero = deepMerge(HERO_DATA, saved["hero"]);
   const morePosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 4);
 
+  const faqs = extractFaqs(post.content);
   const category = post.tags[0];
   const otherTags = post.tags.slice(1);
 
   return (
     <div className="bg-[linear-gradient(180deg,#081B3A_0%,#0E2A5E_44.37%,#081B3A_100%)] min-h-screen w-full overflow-x-clip text-white">
+      <JsonLd
+        data={[
+          articleSchema(post),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blogs", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+          ...(faqs.length ? [faqSchema(faqs)] : []),
+        ]}
+      />
+
       <section className={`relative w-full mt-18 lg:mt-4 ${SECTION_X} pt-16 sm:pt-20 lg:pt-28 pb-16 md:pb-24`}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14">
           {/* ---------- Main column ---------- */}

@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import BlogFAQ, { type BlogFAQItem } from "@/components/blog/BlogFAQ";
+import { splitFaqs } from "@/lib/markdownFaq";
 
 const components = {
   h1: (p: React.ComponentPropsWithoutRef<"h1">) => <h2 className="font-manrope text-3xl md:text-4xl font-semibold text-white pt-4" {...p} />,
@@ -21,81 +22,6 @@ const components = {
   // eslint-disable-next-line @next/next/no-img-element
   img: ({ src, alt }: React.ComponentPropsWithoutRef<"img">) => <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" className="w-full rounded-2xl border border-white/10" />,
 };
-
-type Segment =
-  | { type: "md"; text: string }
-  | { type: "faq"; items: { question: string; answer: string }[] };
-
-const FAQ_HEADING = /^(#{1,6})\s+.*\b(frequently asked|faqs?)\b/i;
-const HEADING = /^(#{1,6})\s+(.*)$/;
-
-/**
- * Splits Markdown into normal blocks and FAQ blocks. A FAQ block starts at a
- * heading containing "Frequently Asked" or "FAQ"; each sub-heading below it
- * (one level deeper, up to the next heading of the same level) is a question.
- * Sections without sub-headings stay normal Markdown.
- */
-function splitFaqs(md: string): Segment[] {
-  const lines = md.split("\n");
-  const segments: Segment[] = [];
-  let buffer: string[] = [];
-  const flush = () => {
-    if (buffer.length) segments.push({ type: "md", text: buffer.join("\n") });
-    buffer = [];
-  };
-
-  let i = 0;
-  while (i < lines.length) {
-    const heading = lines[i].match(FAQ_HEADING);
-    if (!heading) {
-      buffer.push(lines[i]);
-      i++;
-      continue;
-    }
-
-    const level = heading[1].length;
-    const questionLevel = level + 1;
-    const questionPrefix = new RegExp(`^#{${questionLevel}}\\s+(.*)$`);
-
-    // Section runs until the next heading of the same or a higher level.
-    let end = i + 1;
-    while (end < lines.length) {
-      const h = lines[end].match(HEADING);
-      if (h && h[1].length <= level) break;
-      end++;
-    }
-
-    const items: { question: string; answer: string }[] = [];
-    let current: { question: string; lines: string[] } | null = null;
-    const intro: string[] = [];
-    for (let j = i + 1; j < end; j++) {
-      const q = lines[j].match(questionPrefix);
-      if (q) {
-        if (current) items.push({ question: current.question, answer: current.lines.join("\n").trim() });
-        current = { question: q[1].trim(), lines: [] };
-      } else if (current) {
-        current.lines.push(lines[j]);
-      } else {
-        intro.push(lines[j]);
-      }
-    }
-    if (current) items.push({ question: current.question, answer: current.lines.join("\n").trim() });
-
-    if (items.length === 0) {
-      buffer.push(lines[i]);
-      i++;
-      continue;
-    }
-
-    buffer.push(lines[i]);
-    buffer.push(...intro);
-    flush();
-    segments.push({ type: "faq", items });
-    i = end;
-  }
-  flush();
-  return segments;
-}
 
 /** Renders blog Markdown with the site's dark theme. Raw HTML is not rendered. */
 export default function Markdown({ children }: { children: string }) {

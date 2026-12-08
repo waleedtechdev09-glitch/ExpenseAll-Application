@@ -1,5 +1,8 @@
 import { BRAND_INFO, NAV_ITEMS } from "@/config/navigation";
 
+/** Public address of the site, used for absolute links in structured data. */
+export const SITE_URL = "https://expenseall.elexoft.com";
+
 export const SITE_HEADER = {
   brandName: BRAND_INFO.name,
   logoSrc: BRAND_INFO.logoSrc,
