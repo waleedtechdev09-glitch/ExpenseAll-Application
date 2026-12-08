@@ -199,7 +199,8 @@ const PostCard = ({ post, index }: { post: BlogPostSummary; index: number }) => 
 const GuidesSection = ({ posts }: { posts: BlogPostSummary[] }) => {
   const blog = useContent("blog");
   const featured = posts.filter((p) => p.featured).slice(0, 3);
-  const top = featured.length ? featured : posts.slice(0, 3);
+  // Featured posts first, then the newest others, so the row is always full (3 per row).
+  const top = [...featured, ...posts.filter((p) => !featured.includes(p))].slice(0, 3);
   const rest = posts.filter((p) => !top.includes(p));
 
   return (
