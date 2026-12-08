@@ -22,6 +22,11 @@ import type { HeroConfig } from "@/config/hero";
 import type { SubFeature, SubFeatureIconCard } from "@/config/subfeatures";
 
 const SECTION_X = "px-4 sm:px-6 md:px-8 lg:px-12 xl:px-24";
+
+// Bottom banner: the same text on every sub-feature page.
+const CTA_TITLE = "Start Tracking Expenses with *ExpenseAll*";
+const CTA_TEXT =
+  "Spend less time entering purchase details and keep your financial records organized. Download ExpenseAll, scan your receipts and make everyday expense tracking easier.";
 const PANEL =
   "rounded-2xl border border-white/10 bg-[linear-gradient(180deg,#142B50_0%,#0A1C37_100%)]";
 const HIGHLIGHT = "text-[#4FD1FF] font-semibold";
@@ -160,7 +165,7 @@ export default function SubFeaturePage({ page, hero }: { page: SubFeature; hero:
       </section>
 
       {/* ---------- What is it? ---------- */}
-      {page.whatText && (
+      {(page.whatText || page.whatImage) && (
         <section className={`${SECTION_X} pt-8 pb-16 md:pt-10 md:pb-20`}>
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {page.whatImage && (
@@ -205,7 +210,7 @@ export default function SubFeaturePage({ page, hero }: { page: SubFeature; hero:
       )}
 
       {/* ---------- What information / what it does ---------- */}
-      {(page.infoTitle || infoItems.length > 0) && (
+      {(page.infoTitle || infoItems.length > 0 || page.infoImage) && (
         <section className={`${SECTION_X} py-16 md:py-20`}>
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div data-reveal="right" className="lg:col-span-7 flex flex-col gap-6">
@@ -285,7 +290,7 @@ export default function SubFeaturePage({ page, hero }: { page: SubFeature; hero:
       )}
 
       {/* ---------- Manage your expenses ---------- */}
-      {(page.manageTitle || page.manageText) && (
+      {(page.manageTitle || page.manageText || page.manageImage) && (
         <section className={`${SECTION_X} py-16 md:py-20`}>
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div data-reveal="right" className="lg:col-span-6 flex flex-col gap-6">
@@ -331,8 +336,8 @@ export default function SubFeaturePage({ page, hero }: { page: SubFeature; hero:
       {/* ---------- Bottom banner ---------- */}
       <section className={`${SECTION_X} pt-8 pb-20`}>
         <div className="max-w-5xl mx-auto rounded-2xl border border-white/10 bg-[#0E2A5E]/60 px-6 py-12 md:px-12 flex flex-col items-center text-center gap-6">
-          {page.ctaTitle && <SectionTitle text={page.ctaTitle} center />}
-          {page.ctaText && <p className="font-lato text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">{page.ctaText}</p>}
+          <SectionTitle text={CTA_TITLE} center />
+          <p className="font-lato text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">{CTA_TEXT}</p>
           <StoreButtons hero={hero} />
         </div>
       </section>

@@ -77,12 +77,17 @@ export interface SubFeature {
   faqTitle: string;
   faqs: SubFeatureFAQ[];
 
-  // Bottom banner
-  ctaTitle: string;
-  ctaText: string;
 }
 
-/** A sub-feature with every field present but empty (used for the new pages). */
+/** Images every sub-feature starts with; the admin can replace them per page. */
+const DEFAULT_IMAGES = {
+  heroImage: "/assets/sub-feature-hero.svg",
+  whatImage: "/assets/recipt-scanner.svg",
+  infoImage: "/assets/ai-extract.svg",
+  manageImage: "/assets/total-expense.svg",
+};
+
+/** A sub-feature with every text field empty (used for the new pages). */
 const blankSubFeature = (slug: string, label: string, heroTitle: string): SubFeature => ({
   slug,
   label,
@@ -90,18 +95,16 @@ const blankSubFeature = (slug: string, label: string, heroTitle: string): SubFea
   metaDescription: "",
   heroTitle,
   heroText: "",
-  heroImage: "",
+  ...DEFAULT_IMAGES,
   heroPoints: [""],
   whatTitle: "",
   whatText: "",
-  whatImage: "",
   stepsTitle: "",
   stepsSubtitle: "",
   steps: [{ title: "", description: "" }],
   infoTitle: "",
   infoText: "",
   infoItems: [{ iconName: "", title: "", description: "" }],
-  infoImage: "",
   whyTitle: "",
   whySubtitle: "",
   whyCards: [{ title: "", description: "" }],
@@ -111,11 +114,8 @@ const blankSubFeature = (slug: string, label: string, heroTitle: string): SubFea
   manageTitle: "",
   manageText: "",
   manageLinks: [{ label: "", href: "" }],
-  manageImage: "",
   faqTitle: "",
   faqs: [{ question: "", answer: "" }],
-  ctaTitle: "",
-  ctaText: "",
 });
 
 export const SUBFEATURES: SubFeature[] = [
@@ -294,10 +294,6 @@ export const SUBFEATURES: SubFeature[] = [
           "Yes. ExpenseAll is available on Google Play and the App Store.",
       },
     ],
-
-    ctaTitle: "Start Tracking Expenses with *ExpenseAll*",
-    ctaText:
-      "Spend less time entering purchase details and keep your financial records organized. Download ExpenseAll, scan your receipts and make everyday expense tracking easier.",
   },
   blankSubFeature("voice-expense-tracker", "Voice Expense Tracker", "*Voice Expense Tracker*"),
   blankSubFeature("daily-expense-tracker", "Daily Expense Tracker", "*Daily Expense Tracker*"),
