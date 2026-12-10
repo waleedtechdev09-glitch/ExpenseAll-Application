@@ -178,3 +178,62 @@ export const CONTENT_SECTIONS = {
 export type ContentKey = keyof typeof CONTENT_SECTIONS;
 export type ContentOf<K extends ContentKey> = (typeof CONTENT_SECTIONS)[K]["defaults"];
 export type SavedContent = Partial<Record<string, unknown>>;
+
+/**
+ * Pages of the website, with the sections that belong to each one.
+ * The admin sidebar and the Site Content list both read this.
+ * A section that is not listed here is still shown, under "Other".
+ */
+export const CONTENT_PAGES: { id: string; title: string; keys: ContentKey[] }[] = [
+  { id: "every", title: "Every page", keys: ["site.header", "site.footer", "seo"] },
+  {
+    id: "home",
+    title: "Home page",
+    keys: [
+      "hero",
+      "home.trackDaily",
+      "home.dailyIncome",
+      "home.stats",
+      "home.inAction",
+      "home.ai",
+      "home.budget",
+      "home.offline",
+      "home.reports",
+      "home.pricing",
+      "home.testimonials",
+      "home.faqHeader",
+      "home.faqs",
+      "home.cta",
+    ],
+  },
+  { id: "features", title: "Features page", keys: ["features", "subfeatures"] },
+  { id: "solutions", title: "Solutions page", keys: ["solutions"] },
+  { id: "download", title: "Download page", keys: ["download"] },
+  { id: "contact", title: "Contact page", keys: ["contact"] },
+  { id: "blog", title: "Blog page", keys: ["blog"] },
+  { id: "legal", title: "Legal pages", keys: ["legal.privacy", "legal.terms"] },
+];
+
+export type ContentPageGroup = {
+  id: string;
+  title: string;
+  sections: { key: ContentKey; label: string; description: string }[];
+};
+
+/** CONTENT_PAGES with each section's label filled in, in page order. Empty pages are dropped. */
+export function getContentPages(): ContentPageGroup[] {
+  const toSection = (key: ContentKey) => ({
+    key,
+    label: CONTENT_SECTIONS[key].label,
+    description: CONTENT_SECTIONS[key].description,
+  });
+  const groups: ContentPageGroup[] = CONTENT_PAGES.map((page) => ({
+    id: page.id,
+    title: page.title,
+    sections: page.keys.map(toSection),
+  }));
+  const placed = new Set<string>(CONTENT_PAGES.flatMap((page) => page.keys));
+  const other = (Object.keys(CONTENT_SECTIONS) as ContentKey[]).filter((key) => !placed.has(key));
+  if (other.length) groups.push({ id: "other", title: "Other", sections: other.map(toSection) });
+  return groups.filter((group) => group.sections.length > 0);
+}
