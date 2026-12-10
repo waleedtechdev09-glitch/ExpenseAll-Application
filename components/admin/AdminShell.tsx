@@ -18,7 +18,7 @@ const NAV_TOP = [
 const NAV_BOTTOM = [{ href: "/admin/media", label: "Media Library" }];
 
 const navItemClass = (active: boolean) =>
-  `rounded-lg px-3 py-2 text-sm font-medium transition ${
+  `cursor-pointer rounded-lg px-3 py-2 text-sm font-medium transition ${
     active ? "bg-cyan-500/15 text-cyan-300" : "text-slate-300 hover:bg-white/5 hover:text-white"
   }`;
 
@@ -52,7 +52,7 @@ function SiteContentNav({ pathname, onNavigate }: { pathname: string | null; onN
                 type="button"
                 aria-expanded={open}
                 onClick={() => setToggled((t) => ({ ...t, [page.id]: !open }))}
-                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-left text-sm font-semibold transition ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-left text-sm font-semibold transition ${
                   containsCurrent ? "text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -72,7 +72,7 @@ function SiteContentNav({ pathname, onNavigate }: { pathname: string | null; onN
                         href={`/admin/content/${encodeURIComponent(section.key)}`}
                         onClick={onNavigate}
                         title={section.description}
-                        className={`truncate rounded-md px-3 py-1.5 text-[13px] transition ${
+                        className={`cursor-pointer truncate rounded-md px-3 py-1.5 text-[13px] transition ${
                           active ? "bg-cyan-500/15 font-semibold text-cyan-300" : "text-slate-400 hover:bg-white/5 hover:text-white"
                         }`}
                       >
@@ -171,12 +171,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       </div>
 
       <aside
-        className={`${menuOpen ? "block" : "hidden"} border-b border-white/10 bg-[#061530] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:overflow-y-auto lg:border-b-0 lg:border-r`}
+        className={`${menuOpen ? "block" : "hidden"} border-b border-white/10 bg-[#061530] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:overflow-hidden lg:border-b-0 lg:border-r`}
       >
-        <div className="flex min-h-full flex-col p-4 lg:pb-6">
-          <Link href="/admin" className="mb-6 hidden px-3 pt-2 text-lg font-bold text-white lg:block">
-            ExpenseAll <span className="text-cyan-400">Admin</span>
-          </Link>
+        <Link href="/admin" className="hidden shrink-0 px-7 pb-2 pt-6 text-lg font-bold text-white lg:block">
+          ExpenseAll <span className="text-cyan-400">Admin</span>
+        </Link>
+        {/* Scrolls on desktop; the scrollbar is hidden but the wheel and touch scrolling still work. */}
+        <div className="flex min-h-full flex-col p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pb-6 lg:pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <nav className="flex flex-col gap-1">
             {NAV_TOP.map((item) => (
               <Link
