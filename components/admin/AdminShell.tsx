@@ -1,20 +1,94 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/adminClient";
+import { getContentPages } from "@/lib/contentRegistry";
 import { Button, Spinner } from "@/components/admin/ui";
 
 type Status = "loading" | "signed-out" | "not-admin" | "ready";
 
-const NAV = [
+const NAV_TOP = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/blogs", label: "Blog Posts" },
-  { href: "/admin/content", label: "Site Content" },
-  { href: "/admin/media", label: "Media Library" },
 ];
+
+const NAV_BOTTOM = [{ href: "/admin/media", label: "Media Library" }];
+
+const navItemClass = (active: boolean) =>
+  `rounded-lg px-3 py-2 text-sm font-medium transition ${
+    active ? "bg-cyan-500/15 text-cyan-300" : "text-slate-300 hover:bg-white/5 hover:text-white"
+  }`;
+
+/**
+ * Site Content in the sidebar: each page of the website is a collapsible group,
+ * and its sections are listed underneath so one can be opened directly.
+ */
+function SiteContentNav({ pathname, onNavigate }: { pathname: string | null; onNavigate: () => void }) {
+  const pages = useMemo(() => getContentPages(), []);
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+
+  const prefix = "/admin/content/";
+  const currentKey = pathname?.startsWith(prefix) ? decodeURIComponent(pathname.slice(prefix.length)) : null;
+
+  return (
+    <div className="flex flex-col gap-0.5">
+      <Link
+        href="/admin/content"
+        onClick={onNavigate}
+        className={navItemClass(pathname === "/admin/content")}
+      >
+        Site Content
+      </Link>
+      <div className="ml-3 mt-1 flex flex-col gap-1 border-l border-white/10 pl-2">
+        {pages.map((page) => {
+          const containsCurrent = page.sections.some((s) => s.key === currentKey);
+          const open = toggled[page.id] ?? containsCurrent;
+          return (
+            <div key={page.id}>
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setToggled((t) => ({ ...t, [page.id]: !open }))}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-left text-sm font-semibold transition ${
+                  containsCurrent ? "text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                <span className="truncate">{page.title}</span>
+                <span className="flex shrink-0 items-center gap-2 text-[11px] font-normal text-slate-500">
+                  {page.sections.length}
+                  <span aria-hidden className="text-sm leading-none">{open ? "−" : "+"}</span>
+                </span>
+              </button>
+              {open && (
+                <div className="ml-2 mt-0.5 flex flex-col gap-0.5 border-l border-white/10 pl-2">
+                  {page.sections.map((section) => {
+                    const active = currentKey === section.key;
+                    return (
+                      <Link
+                        key={section.key}
+                        href={`/admin/content/${encodeURIComponent(section.key)}`}
+                        onClick={onNavigate}
+                        title={section.description}
+                        className={`truncate rounded-md px-3 py-1.5 text-[13px] transition ${
+                          active ? "bg-cyan-500/15 font-semibold text-cyan-300" : "text-slate-400 hover:bg-white/5 hover:text-white"
+                        }`}
+                      >
+                        {section.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -104,16 +178,25 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             ExpenseAll <span className="text-cyan-400">Admin</span>
           </Link>
           <nav className="flex flex-col gap-1">
-            {NAV.map((item) => (
+            {NAV_TOP.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  isActive(item.href)
-                    ? "bg-cyan-500/15 text-cyan-300"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
-                }`}
+                className={navItemClass(Boolean(isActive(item.href)))}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="my-2 border-t border-white/5" />
+            <SiteContentNav pathname={pathname} onNavigate={() => setMenuOpen(false)} />
+            <div className="my-2 border-t border-white/5" />
+            {NAV_BOTTOM.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className={navItemClass(Boolean(isActive(item.href)))}
               >
                 {item.label}
               </Link>
